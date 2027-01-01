@@ -619,6 +619,22 @@ body{font-size:16px;line-height:24px;font-weight:400}
 .hero.bold{min-height:0}.hart{top:46px}.hart svg{height:132px}.hero.bold h2,.hero.bold .mline{max-width:60%}.hero.bold .mline{min-height:60px;margin-bottom:16px}
 #focusBox .fmeta,#focusBox .pc small,#focusBox .beat,#focusBox .sr.sh,#focusBox .rate-q,.sheet .nx{font-size:16px;line-height:24px}#focusBox .mvbtn{font-size:16px}
 .badge,.hero-top small{font-size:14px;line-height:20px}
+
+/* ---------- خطة اليوم: القائمة أول شي ---------- */
+.ph1{display:flex;align-items:center;justify-content:space-between;gap:14px;margin:0 2px 14px}.ph1 h2{font-size:31px;line-height:40px;font-weight:700;margin:0}.ph1 p{margin:0;color:var(--mut);font-size:14px;line-height:20px}
+.ph1 .btn{width:auto;flex:none;margin:0;padding:0 30px;min-height:54px;font-size:20px}
+.plan .hprog{margin:0 2px 14px}.plan .xlist .xh,#exBox .xh{min-height:64px;padding-block:6px}.plan .mth,#exBox .xh .mth,.nxt .mth{width:48px;height:48px}
+.plan .tipline{margin:16px 4px 4px}.plan .awaybtn{margin:0 auto}
+.xi.next{background:var(--s2)}.xi.next .xt b{color:var(--acc-ink)}.xi.complete .xt b{color:var(--mut)}
+.nxt{display:flex;align-items:center;gap:14px;width:100%;min-height:64px;margin-top:12px;padding:8px 14px;border:0;border-radius:var(--r3);background:var(--s1);color:var(--ink);text-align:start}
+.mvbtn.pb{color:var(--on-acc);background:var(--acc)!important}
+
+/* ---------- شاشة التمرين المبسطة ---------- */
+#focusBox .ftop{flex-direction:column;justify-content:center;text-align:center;gap:12px;margin:12px 0 20px}#focusBox .ftop .mth{width:min(200px,23vh);height:min(200px,23vh);border-radius:36px}#focusBox .ftop.hc{display:none}#focusBox .clip{margin-bottom:16px}
+.sdots{display:flex;justify-content:center;gap:2px}.sdots button{border:0;background:none;padding:10px 6px;min-height:0}.sdots i{display:block;width:30px;height:6px;border-radius:3px;background:var(--s3,var(--line))}.sdots .cur i{background:var(--ink)}.sdots .on i{background:var(--acc)}
+.setn{margin:2px 0 6px;font-size:16px;line-height:24px;color:var(--mut)}.setn b{color:var(--ink)}
+.bigv{display:flex;justify-content:center;align-items:flex-start;gap:20px;width:100%;border:0;background:none;color:var(--ink);padding:6px 0}.bigv span{display:flex;flex-direction:column;align-items:center}.bigv b{font-size:61px;line-height:68px;font-weight:700}.bigv small{font-size:16px;line-height:24px;color:var(--mut)}.bigv em{font-style:normal;font-size:31px;line-height:68px;color:var(--mut)}
+.fbar{display:flex;gap:8px;margin:14px 0}.fbar button{flex:1;min-height:52px;border:0;border-radius:999px;background:var(--s1);color:var(--ink);font:600 16px/24px inherit;font-family:inherit}
 </style>
 </head>
 <body>
@@ -1387,12 +1403,12 @@ function scheduleNote(){const w=weekOf(new Date());const st=weekState(w);const t
   return h}
 function renderToday(){const w=weekBox();const i=w.indexOf('<div class="strip">');const strip=w.slice(i,-6);const box=w.slice(0,i)+'</div>';
   const h=renderToday0();const k=h.indexOf('</div>',h.indexOf('<div class="streak'))+6;const e=h.indexOf('</div>',k)+6;   // بعد الرأس مباشرة
-  return h.slice(0,e)+strip+h.slice(e)+`<div class="sec-t">${T('هالأسبوع','This week')}</div>`+box}
+  return h.slice(0,e)+strip+h.slice(e)+(()=>{const al=scheduleNote()+carryNote()+backupBanner();return al?`<div class="alerts" style="margin-top:18px">${al}</div>`:''})()+`<div class="sec-t">${T('هالأسبوع','This week')}</div>`+box}
 function renderToday0(){
   const now=new Date();const tk=dkey(now);
   const sess=S.act&&S.act.date===tk?S.act.sess:sessionFor(now);
   let h=header(T('هلا ','Hey ')+esc(S.p.name),DAYS[now.getDay()]+' '+dstr(now,{day:'numeric',month:'long'}),true);
-  {const al=updateNote()+pendingCard()+scheduleNote()+carryNote()+backupBanner();if(al)h+=`<div class="alerts">${al}</div>`}
+  {const al=updateNote()+pendingCard();if(al)h+=`<div class="alerts">${al}</div>`}
   const L=S.logs[tk];
   if(L&&!(S.act&&S.act.date===tk)){
     h+=`<div class="hero rest"><div class="hero-top"><span class="badge">خلصت تمرين اليوم</span></div><h2>${esc(L.title)}</h2>
@@ -1438,15 +1454,11 @@ function sessionView(sess,tk){
   if(sess.kind==='iron'){
     const mus=[...new Set(sess.items.map(it=>EX[it.id].m.split(' و')[0]))];
     const mins=Math.round(sess.items.reduce((s,i)=>s+i.sets*(i.rest+45),0)/60)+8;
-    const wg=[...new Set(sess.items.map(x=>EXG[x.id]).filter(Boolean))];h+=`<div class="hero ${started?'':'bold'}">${started?'':`<div class="hart">${multiArt(wg)}</div>`}<div class="hero-top"><span class="badge"><svg><use href="#i-iron"/></svg>${sess.carryOnly?T('تكملة','Carry-over'):'يوم أوزان'}</span><small>${sess.dl?'أسبوع استشفاء':'الأسبوع '+sess.w}</small></div>
-      <h2>${esc(sess.title)}</h2><p class="mline">${mus.join(' · ')}</p>
-      <div class="hstats"><div><b class="num">${sess.items.length}</b><span>تمارين</span></div><div><b class="num">${total}</b><span>مجموعة</span></div><div><b class="num">${mins}</b><span>دقيقة</span></div></div>
-      ${tipHTML(sess)}
-      ${started?`<div class="elapsed"><span>مدة التمرين</span><b class="num" id="elT">${mmss((Date.now()-a.t0)/1000)}</b></div>
-      <div class="hprog"><div class="lbl"><span>تقدمك اليوم</span><span class="num">${doneN}/${total}</span></div><div class="trk"><i style="width:${total?doneN/total*100:0}%"></i></div></div>`
-      :`<button class="btn iron" data-act="start">ابدأ التمرين</button>${away}`}</div>`;
-    if(!sess.carryOnly)h+=`<div class="sec-t">ابدأ بالإحماء</div>`+cardioCard(a,sess.warmM||'bike','إحماء على '+MN[sess.warmM||'bike'],'',sess.warm,'wdone',false);
-    h+=`<div class="sec-t">التمارين</div>`;
+    h+=`<div class="plan"><div class="ph1"><div><h2>${esc(sess.title)}</h2><p>${sess.items.length} ${T('تمارين','exercises')} · ${total} ${T('مجموعة','sets')} · ${started?`<span class="num" id="elT">${mmss((Date.now()-a.t0)/1000)}</span>`:mins+' '+T('دقيقة','min')}${sess.dl?' · '+T('أسبوع استشفاء','Deload week'):''}</p></div>
+      ${started?'':`<button class="btn iron" data-act="start">${T('ابدأ','Start')}</button>`}</div>
+      ${started?`<div class="hprog"><div class="trk"><i style="width:${total?doneN/total*100:0}%"></i></div></div>`:''}`;
+    if(!sess.carryOnly)h+=cardioCard(a,sess.warmM||'bike',T('إحماء: ','Warm-up: ')+MN[sess.warmM||'bike'],'',sess.warm,'wdone',false).replace(/^<div class="xlist">/,'<div class="xlist">').replace(/<\/div>$/,'');
+    else h+='<div class="xlist">';
   }else{
     h+=`<div class="hero cardio"><div class="hero-top"><span class="badge"><svg><use href="#i-cardio"/></svg>${S.p.eq==='walk'?T('يوم مشي','Walking day'):'يوم كارديو'}</span><small>${sess.dl?'أسبوع استشفاء':'الأسبوع '+sess.w}</small></div>
       <h2>${esc(sess.title)}</h2>${tipHTML(sess)}${PHD[sess.mach]?moveBtn(sess.mach):eqSVG(sess.mach||'treadmill','eqbig')}
@@ -1462,14 +1474,14 @@ function sessionView(sess,tk){
   }
   if(sess.items.length){
     const auto=started?firstOpen(a):-1;const xo=XO===undefined?auto:XO;
-    h+=`<div class="xlist">`;
+    if(sess.kind!=='iron')h+=`<div class="xlist">`;
     sess.items.forEach((it,i)=>{
       const done=a?a.done[i]:Array(it.sets).fill(false);const all=done.every(Boolean);const any=done.some(Boolean);
       const e=EX[it.id];const alts=SLOTS[it.slot][eqKey()];const open=i===xo&&!(a&&a.t0);const cue=CUE.has(i);const cnt=done.filter(Boolean).length;
-      h+=`<div class="xi ${all?'complete':''} ${open?'open':''}"><button class="xh" data-act="xopen" data-i="${i}" aria-expanded="${open}">
+      h+=`<div class="xi ${all?'complete':''} ${open?'open':''} ${started&&i===auto&&!all?'next':''}"><button class="xh" data-act="xopen" data-i="${i}" aria-expanded="${open}">
         ${all?'<span class="mth ok">✓</span>':thumb(it.id)}
         <span class="xt"><b>${e.n}</b><small>${it.carry?`<span class="ctag">${T('تكملة','Carry-over')}</span>`:''}<span class="num">${it.sets}×${it.reps}</span>${it.w>0?' · <span class="num">'+fmt(it.w)+'</span> كجم':''}${it.unit==='ثانية'?' ثانية':''}</small></span>
-        <span class="xs">${cnt}/${it.sets}</span></button>`;
+        <span class="xs">${cnt?cnt+"/"+it.sets:""}</span></button>`;
       if(open){
         h+=`<div class="xb"><div class="fquick">${moveBtn(it.id)}<button class="mvbtn" data-act="exinfo" data-k="${it.id}">${T('سجل التمرين','History')}</button></div>
           <div class="xm"><span>${eqLabel(it.id)} · راحة <span class="num">${mmss(it.rest)}</span></span><button class="link" data-act="cue" data-i="${i}" aria-expanded="${cue}">${cue?'أخفِ':'طريقة الأداء'}</button></div>`;
@@ -1485,9 +1497,9 @@ function sessionView(sess,tk){
         if(!any&&alts.length>1)h+=`<div class="ex-f"><button class="link" data-act="swap" data-i="${i}">الجهاز مشغول؟ بدّل التمرين</button></div>`;
         h+=`</div>`}
       h+=`</div>`});
-    h+=`</div>`}
-  if(sess.kind==='iron'&&sess.fin)h+=`<div class="sec-t">ختام كارديو</div>`+cardioCard(a,sess.fin.key,'كارديو ختامي على '+MN[sess.fin.key],sess.fin.sub,sess.fin.min,'fdone',sess.fin.opt);
-  if(!(sess.kind==='iron'&&started))h+=`<button class="btn ${sess.kind==='iron'?'iron':'cardio'}" data-act="finish">أنهِ التمرين</button>`;
+    if(sess.kind==='iron'){if(sess.fin)h+=cardioCard(a,sess.fin.key,T('ختام: ','Finisher: ')+MN[sess.fin.key],sess.fin.sub,sess.fin.min,'fdone',sess.fin.opt).replace(/^<div class="xlist">/,'').replace(/<\/div>$/,'');h+=`</div>${tipHTML(sess)}${away}</div>`}
+    else h+=`</div>`}
+  if(sess.kind!=='iron')h+=`<button class="btn ${sess.kind==='iron'?'iron':'cardio'}" data-act="finish">أنهِ التمرين</button>`;
   return h}
 
 let AWAYSTART=0,AWAYOPEN=false;
@@ -1841,32 +1853,37 @@ const draftR=(a,i)=>a.rp&&a.rp[i]!=null?a.rp[i]:hiR(a.sess.items[i]);
 const lastS=(id,tk)=>{const L=((S.sl||{})[id]||[]).filter(x=>x.d!==tk);return L[L.length-1]||null};
 const setTxt=(w,r,u)=>w>0?`${fmt(w)}×${r}`:`${r}${u==='ثانية'?T('ث','s'):''}`;
 function hap(n){try{if(navigator.vibrate)navigator.vibrate(n||12);else{const l=document.getElementById('hapL');if(l)l.click()}}catch(e){}}
+let ADJ=false;
 function renderFocus(){
   const a=S.act;if(!a)return'';const sess=a.sess;const n=sess.items.length;const i=Math.min(FOC,n-1);const it=sess.items[i];const e=EX[it.id];
   const done=a.done[i];const all=done.every(Boolean);const j0=done.findIndex(d=>!d);const tk=a.date;const sec=it.unit==='ثانية';const last=i===n-1;
   const ls=lastS(it.id,tk);const hh=(S.h[it.id]||[]).filter(x=>x.d!==tk);const lw=hh[hh.length-1];
   let h=`<div class="fhead"><button class="x" data-act="fclose" aria-label="إغلاق">×</button><span class="num ftime" id="elT2">${a.t0?mmss((Date.now()-a.t0)/1000):''}</span><button class="fend" data-act="ffinish">${T('إنهاء','Finish')}</button></div>
     <div class="fseg">${sess.items.map((x,k)=>`<button data-act="fgo" data-i="${k}" aria-label="${EX[x.id].n}"><i class="${a.done[k].every(Boolean)?'done':k===i?'cur':''}"></i></button>`).join('')}</div>
-    ${clip(it.id,`<h2 class="fname">${e.n}</h2>`)}<div class="ftop ${CLIPS[it.id]?'hc':''}"><div><p class="fmeta">${T('تمرين','Exercise')} ${i+1} ${T('من','of')} ${n}</p><h2 class="fname">${e.n}</h2><p class="fmeta">${it.sets} × ${it.reps} ${it.unit} · ${T('راحة','rest')} ${mmss(it.rest)}</p></div>${EXG[it.id]&&!CLIPS[it.id]?thumb(it.id):''}</div>
-    <div class="fquick">${moveBtn(it.id)}<button class="mvbtn" data-act="exinfo" data-k="${it.id}">${T('سجل التمرين','History')}</button>${!done.some(Boolean)&&SLOTS[it.slot]&&SLOTS[it.slot][eqKey()].length>1?`<button class="mvbtn" data-act="swap" data-i="${i}">${T('بدّل','Swap')}</button>`:''}</div>`;
-  if(!all){const r=draftR(a,i);const tgt=ls&&ls.s[j0]?ls.s[j0]:null;
-    h+=`<div class="pad"><div class="padr">
+    ${clip(it.id,`<h2 class="fname">${e.n}</h2>`)}<div class="ftop ${CLIPS[it.id]?'hc':''}">${EXG[it.id]&&!CLIPS[it.id]?thumb(it.id):''}<h2 class="fname">${e.n}</h2></div>`;
+  const wu=i===sess.items.findIndex(x=>x.t==='main')&&it.w>0&&!done.some(Boolean)?warmup(it):null;
+  const chips=`
+    <div class="fquick">${moveBtn(it.id)}<button class="mvbtn" data-act="exinfo" data-k="${it.id}">${T('السجل','History')}</button>${!done.some(Boolean)&&SLOTS[it.slot]&&SLOTS[it.slot][eqKey()].length>1?`<button class="mvbtn" data-act="swap" data-i="${i}">${T('بدّل','Swap')}</button>`:''}</div>`;
+  if(!all){const r=draftR(a,i);
+    h+=`<div class="pad"><div class="sdots">${done.map((d,j)=>`<button class="${d?'on':j===j0?'cur':''}" ${d?`data-act="set" data-i="${i}" data-j="${j}" aria-label="${T('عدّل المجموعة','Edit set')} ${j+1}"`:'tabindex="-1" aria-hidden="true"'}><i></i></button>`).join('')}</div>
+      <p class="setn">${T('المجموعة','Set')} <b class="num">${j0+1}</b> ${T('من','of')} <b class="num">${done.length}</b></p>
+      ${!ADJ?`<button class="bigv" data-act="adj" aria-label="${T('عدّل الوزن أو التكرار','Adjust weight or reps')}">${it.w>0?`<span><b class="num">${fmt(it.w)}</b><small>${unitLbl(it.id)}</small></span><em>×</em>`:''}<span><b class="num">${r}</b><small>${sec?T('ثانية','seconds'):T('تكرار','reps')}</small></span></button>`:`<div class="padr">
       ${it.w>0?`<div class="pc"><small>${unitLbl(it.id)}</small><b class="num">${fmt(it.w)}</b><div><button class="ib" data-act="wminus" data-i="${i}" aria-label="أنقص الوزن">−</button><button class="ib" data-act="wplus" data-i="${i}" aria-label="زد الوزن">+</button></div></div>`:''}
-      <div class="pc"><small>${sec?T('ثانية','seconds'):T('تكرار','reps')}</small><b class="num">${r}</b><div><button class="ib" data-act="rminus" data-i="${i}" aria-label="${T('أنقص التكرارات','Fewer reps')}">−</button><button class="ib" data-act="rplus" data-i="${i}" aria-label="${T('زد التكرارات','More reps')}">+</button></div></div></div>
-      <button class="btn iron logb" data-act="set" data-i="${i}" data-j="${j0}">${T('سجّل المجموعة '+(j0+1),'Log set '+(j0+1))}</button>
-      ${tgt?`<p class="beat">${T('المرة الماضية','Last time')} <b class="num">${setTxt(tgt[0],tgt[1],it.unit)}</b></p>`:lw&&it.w>0?`<p class="beat">${T('المرة الماضية','Last time')} <b class="num">${fmt(lw.w)}</b> كجم</p>`:''}</div>`}
+      <div class="pc"><small>${sec?T('ثانية','seconds'):T('تكرار','reps')}</small><b class="num">${r}</b><div><button class="ib" data-act="rminus" data-i="${i}" aria-label="${T('أنقص التكرارات','Fewer reps')}">−</button><button class="ib" data-act="rplus" data-i="${i}" aria-label="${T('زد التكرارات','More reps')}">+</button></div></div></div>`}
+      <button class="btn iron logb" data-act="set" data-i="${i}" data-j="${j0}">${T('خلصت المجموعة','Set done')}</button>
+      ${wu&&wu.length?`<p class="beat">${T('سخّن أول','Warm up first')}: ${wu.map(([v,r])=>`<b class="num">${fmt(v)}</b>`).join(' ← ')} كجم</p>`:''}</div>`}
   else{h+=`<div class="pad ok"><div class="bigok">✓</div><b>${T('خلصت التمرين','Exercise done')}</b>`;
     if(it.w>0&&done.every((_,j)=>setOf(a,i,j).r>=hiR(it))){const r=a.rate[i];h+=`<p class="rate-q">كم تكرار كان باقي عندك بعد آخر مجموعة؟</p><div class="rate">
       <button class="${r==='light'?'on':''}" data-act="rate" data-i="${i}" data-v="light">3 أو أكثر</button><button class="${r==='ok'?'on':''}" data-act="rate" data-i="${i}" data-v="ok">1 إلى 2</button><button class="${r==='hard'?'on':''}" data-act="rate" data-i="${i}" data-v="hard">ولا تكرار</button></div>`}
     h+=last?`<button class="btn iron" data-act="ffinish">أنهِ التمرين</button>`:`<button class="btn iron" data-act="fnext">${T('التالي','Next')}: ${EX[sess.items[i+1].id].n}</button>`;h+=`</div>`}
-  const wu=i===sess.items.findIndex(x=>x.t==='main')&&it.w>0&&!done.some(Boolean)?warmup(it):null;
-  h+=`<div class="stbl"><div class="sr sh"><span>${T('مجموعة','Set')}</span><span>${T('الماضي','Previous')}</span><span>${it.w>0?T('كجم','kg'):''}</span><span>${sec?T('ثانية','sec'):T('تكرار','reps')}</span><span></span></div>
+  h+=`<div class="fbar"><button data-act="planopen">☰ ${T('الخطة','Plan')}</button><button data-act="fdet" aria-expanded="${!!S.fd}">${S.fd?T('إخفاء التفاصيل','Hide details'):T('تفاصيل','Details')}</button>${!last&&!all?`<button data-act="fnext">${T('التالي','Next')}</button>`:''}</div>`;
+  if(!S.fd)return h;
+  h+=chips+`<div class="stbl"><div class="sr sh"><span>${T('مجموعة','Set')}</span><span>${T('الماضي','Previous')}</span><span>${it.w>0?T('كجم','kg'):''}</span><span>${sec?T('ثانية','sec'):T('تكرار','reps')}</span><span></span></div>
     ${wu?wu.map(([v,r])=>`<div class="sr wu"><span>${T('إحماء','Warm')}</span><span></span><span class="num">${fmt(v)}</span><span class="num">${r}</span><span></span></div>`).join(''):''}
     ${done.map((d,j)=>{const x=d?setOf(a,i,j):{w:it.w,r:j===j0?draftR(a,i):hiR(it)};const p=ls&&ls.s[j];
       return`<button class="sr ${d?'on':j===j0?'cur':''} ${JUST===i+'_'+j?'pop':''}" ${d?`data-act="set" data-i="${i}" data-j="${j}" aria-label="${T('عدّل المجموعة','Edit set')} ${j+1}"`:'tabindex="-1"'}><span class="num">${j+1}</span><span class="num pv">${p?setTxt(p[0],p[1],it.unit):'–'}</span><span class="num">${it.w>0?fmt(x.w):''}</span><span class="num">${x.r}</span><span class="ck">${d?'✓':''}</span></button>`}).join('')}</div>`;
   if(e.u==='bar'&&it.w>20)h+=`<p class="last" style="text-align:center">${platesText(it.w)}</p>`;
   h+=`<p class="cue">${e.c}</p>`;
-  if(!all&&!last)h+=`<button class="link" style="align-self:center;color:var(--mut)" data-act="fnext">تجاوز للتالي</button>`;
   return h}
 /* ---------- صفحة التمرين ---------- */
 const e1=(w,r)=>w*(1+Math.min(r,12)/30);
@@ -1892,9 +1909,12 @@ function libList(){const q=norm(LIBQ.trim());let o='';for(const g in MG){if(LIBG
   return o||`<p class="muted" style="text-align:center;padding:40px 0">${T('ما لقيت تمرين بهالاسم','No exercise found')}</p>`}
 function libPage(){return`<div class="fhead"><button class="x" data-act="exclose" aria-label="إغلاق">×</button><span></span><span style="width:44px"></span></div><h2 class="fname">${T('مكتبة التمارين','Exercise library')}</h2>
   <input class="inp" id="libQ" type="search" placeholder="${T('ابحث عن تمرين أو عضلة','Search exercises or muscles')}" value="${esc(LIBQ)}" style="margin:14px 0 10px"><div class="hchips"><button class="chip ${LIBG?'':'on'}" data-act="libg" data-v="">${T('الكل','All')}</button>${Object.keys(MG).map(g=>`<button class="chip ${LIBG===g?'on':''}" data-act="libg" data-v="${g}">${MG[g]}</button>`).join('')}</div><div id="libL">${libList()}</div>`}
+function planPage(){const a=S.act;if(!a)return'';const sess=a.sess;const dn=a.done.flat().filter(Boolean).length,tt=a.done.flat().length;
+  return`<div class="fhead"><button class="x" data-act="exclose" aria-label="إغلاق">×</button><span class="num ftime">${dn}/${tt}</span><span style="width:44px"></span></div><h2 class="fname">${esc(sess.title)}</h2><div class="hprog" style="margin:10px 0 16px"><div class="trk"><i style="width:${tt?dn/tt*100:0}%"></i></div></div>
+  <div class="xlist">${sess.items.map((it,i)=>{const d=a.done[i];const all=d.every(Boolean);return`<div class="xi ${all?'complete':''} ${i===FOC?'next':''}"><button class="xh" data-act="fgo" data-i="${i}">${all?'<span class="mth ok">✓</span>':thumb(it.id)}<span class="xt"><b>${EX[it.id].n}</b><small><span class="num">${it.sets}×${it.reps}</span>${it.w>0?' · <span class="num">'+fmt(it.w)+'</span> كجم':''}</small></span><span class="xs">${d.some(Boolean)?d.filter(Boolean).length+"/"+it.sets:""}</span></button></div>`}).join('')}</div>`}
 let EXST=[];function exOpen(x){EXST.push(x);exDraw()}
 function exDraw(){const o=document.getElementById('exOv');const x=EXST[EXST.length-1];if(!x){o.classList.remove('show');document.getElementById('exBox').innerHTML='';mountClips();if(FOC===null)document.body.style.overflow='';return}
-  document.getElementById('exBox').innerHTML=tr(x==='lib'?libPage():exInfo(x));mountClips();o.classList.add('show');document.body.style.overflow='hidden';o.scrollTo(0,0)}
+  document.getElementById('exBox').innerHTML=tr(x==='lib'?libPage():x==='plan'?planPage():exInfo(x));mountClips();o.classList.add('show');document.body.style.overflow='hidden';o.scrollTo(0,0)}
 document.addEventListener('input',e=>{if(e.target.id==='libQ'){LIBQ=e.target.value;document.getElementById('libL').innerHTML=tr(libList())}});
 function openFocus(k){XO=undefined;const a=ensureAct();if(!a.t0)a.t0=Date.now();keepAwake(true);FOC=k!=null?k:firstOpen(a);save();
   document.getElementById('focusOv').classList.add('show');document.body.style.overflow='hidden';render()}
@@ -1945,7 +1965,10 @@ document.addEventListener('click',e=>{
           startRest(it.rest,tr(nx))}}
       render();break}
     case'rplus':case'rminus':{const a=ensureAct();const sc=a.sess.items[i].unit==='ثانية'?5:1;a.rp=a.rp||{};a.rp[i]=Math.max(1,Math.min(300,draftR(a,i)+(act==='rplus'?sc:-sc)));JUST=null;save();render();break}
-    case'fgo':FOC=i;JUST=null;render();document.getElementById('focusOv').scrollTo(0,0);break;
+    case'planopen':exOpen('plan');break;
+    case'adj':ADJ=true;render();break;
+    case'fdet':S.fd=!S.fd;save();render();break;
+    case'fgo':if(EXST.length){EXST=[];exDraw()}FOC=i;ADJ=false;JUST=null;render();document.getElementById('focusOv').scrollTo(0,0);break;
     case'focusat':openFocus(i);break;
     case'exinfo':exOpen(t.dataset.k);break;
     case'lib':LIBQ='';LIBG='';exOpen('lib');break;
@@ -2000,7 +2023,7 @@ document.addEventListener('click',e=>{
     case'start':openFocus();break;
     case'focus':openFocus();break;
     case'fclose':closeFocus();break;
-    case'fnext':JUST=null;FOC=Math.min(FOC+1,S.act.sess.items.length-1);render();document.getElementById('focusOv').scrollTo(0,0);break;
+    case'fnext':JUST=null;ADJ=false;FOC=Math.min(FOC+1,S.act.sess.items.length-1);render();document.getElementById('focusOv').scrollTo(0,0);break;
     case'fprev':FOC=Math.max(0,FOC-1);render();document.getElementById('focusOv').scrollTo(0,0);break;
     case'ffinish':closeFocus();finish();break;
     case'feel':if(ovFast())break;commitFinish(t.dataset.v);break;
