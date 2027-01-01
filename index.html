@@ -590,6 +590,11 @@ body.has-bar .wrap{padding-bottom:calc(200px + env(safe-area-inset-bottom,0px))}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-delay:0s!important}}
 
 .ph img{filter:grayscale(1) contrast(1.14) brightness(.96)}
+.clip{position:relative;border-radius:28px;overflow:hidden;background:#050505;aspect-ratio:16/11;max-height:33vh;width:100%}
+.clip video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 42%;display:block}
+.clip .fname{position:absolute;inset-inline:18px;bottom:12px;margin:0;color:#FFF;z-index:2;pointer-events:none}.clip:has(.fname)::after{content:"";position:absolute;inset:45% 0 0;background:linear-gradient(transparent,rgba(0,0,0,.82));pointer-events:none}
+.ftop.hc{margin-top:10px}.ftop.hc .fname{display:none}.ftop.hc>div{display:flex;justify-content:space-between;width:100%;gap:12px}
+#exBox .clip{aspect-ratio:1;max-height:none}
 /* ==================== الطباعة: سلّم 1.25 على أساس 16، والأسطر على شبكة 4 ==================== */
 :root,:root[lang="en"]{--f-ui:"Changa",-apple-system,"SF Arabic",sans-serif;--f-disp:"Changa",-apple-system,"SF Arabic",sans-serif;--f-num:"Changa",-apple-system,"SF Arabic",sans-serif}
 body{font-size:16px;line-height:24px;font-weight:400}
@@ -859,7 +864,15 @@ function muscleArt(g,big){const side=['back','hams','triceps','calves'].includes
   const one=(sd,vb,lab)=>`<svg viewBox="${vb}" aria-hidden="true"><use href="#mb${sd}" fill="var(--body)"/><use href="#m${sd}-${g}" fill="var(--mus)"/></svg>`;
   return big?`<div class="mart">${one('A','-20 -20 1040 1995')}${one('P','-20 -20 1040 2240')}</div>`:`<span class="mth">${one(side,THB[side+g])}</span>`}
 const thumb=id=>EXG[id]?muscleArt(EXG[id]):`<span class="mth ic"><svg viewBox="0 0 24 24"><use href="#i-cardio"/></svg></span>`;
-const moveBtn=k=>PHD[k]?`<button class="mvbtn" data-act="zoom" data-k="${k}"><svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.5v15l12.5-7.5z"/></svg>${T('شاهد الحركة','Watch the movement')}</button>`:'';
+const CLIPS={"chestpress": ["v/chestpress.0b57d275.mp4", "v/chestpress.0b57d275.webp"], "legcurl": ["v/legcurl.a0d377aa.mp4", "v/legcurl.a0d377aa.webp"], "legext": ["v/legext.e2e0b35b.mp4", "v/legext.e2e0b35b.webp"], "legpress": ["v/legpress.e7ef3c6b.mp4", "v/legpress.e7ef3c6b.webp"], "pulldown": ["v/pulldown.d8bc25ce.mp4", "v/pulldown.d8bc25ce.webp"], "rowm": ["v/rowm.322556b8.mp4", "v/rowm.322556b8.webp"], "shoulderpressm": ["v/shoulderpressm.810ed7d1.mp4", "v/shoulderpressm.810ed7d1.webp"]};/*CLIPS*/
+// المقطع عنصر واحد محفوظ لكل تمرين: ينتقل مع كل رسم للشاشة بدون ما يبدأ من جديد
+const CLV={};
+const clip=(k,x)=>CLIPS[k]?`<div class="clip" data-clip="${k}">${x||''}</div>`:'';
+function clipEl(k){if(CLV[k])return CLV[k];const v=document.createElement('video');v.muted=true;v.loop=true;v.autoplay=true;v.playsInline=true;v.setAttribute('muted','');v.setAttribute('playsinline','');v.setAttribute('aria-hidden','true');v.disableRemotePlayback=true;v.poster=CLIPS[k][1];CLV[k]=v;
+  fetch(CLIPS[k][0]).then(r=>{if(!r.ok)throw 0;return r.blob()}).then(b=>{v.src=URL.createObjectURL(new Blob([b],{type:'video/mp4'}));v.play().catch(()=>{})}).catch(()=>{delete CLV[k]});return v}
+function mountClips(){document.querySelectorAll('[data-clip]').forEach(d=>{if(d.querySelector('video'))return;const v=clipEl(d.dataset.clip);d.prepend(v);if(v.src)v.play().catch(()=>{})})}
+document.addEventListener('click',e=>{const d=e.target.closest('[data-clip]');if(d){const v=d.querySelector('video');if(v)v.paused?v.play().catch(()=>{}):v.pause()}});
+const moveBtn=k=>CLIPS[k]?'':PHD[k]?`<button class="mvbtn" data-act="zoom" data-k="${k}"><svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.5v15l12.5-7.5z"/></svg>${T('شاهد الحركة','Watch the movement')}</button>`:'';
 function photo(k,cls){const p=PHD[k];if(!p||!p.length)return'';const c=cls||'';const oe='onerror="this.style.display=\'none\'"';
   if(c.includes('nz')&&!c.includes('zbig')){const th=(typeof PHT!=='undefined'&&PHT[k])||p[0];   // مصغّرة ثابتة وخفيفة
     return`<div class="ph nz" role="img" aria-label="${T('حركة التمرين','Exercise movement')}"><img src="${th}" alt="" width="128" height="96" loading="lazy" decoding="async" ${oe}></div>`}
@@ -868,7 +881,7 @@ function photo(k,cls){const p=PHD[k];if(!p||!p.length)return'';const c=cls||'';c
 // يحمّل مسبقًا صور تمارين خطتك وقت الفراغ عشان تشتغل بدون إنترنت وبدون انتظار (نسخة الاستضافة فقط)
 function prefetchPhotos(){if(typeof PHT==='undefined'||!S||!S.p)return;if(navigator.connection&&navigator.connection.saveData)return;
   const ids=new Set();try{const w=weekOf(new Date());Object.values(weekPlan(w)).forEach(pl=>{if(pl.kind==='iron'){const x=ironSession(pl.tpl,w,pl.occ);x.items.forEach(i=>ids.add(i.id));ids.add(x.warmM||'bike');if(x.fin)ids.add(x.fin.key)}else ids.add(cardioSession(pl.ci,w).mach)})}catch(e){}
-  const urls=[];ids.forEach(k=>{if(PHT[k])urls.push(PHT[k]);(PHD[k]||[]).forEach(u=>urls.push(u))});
+  const urls=[];ids.forEach(k=>{if(PHT[k])urls.push(PHT[k]);(CLIPS[k]||PHD[k]||[]).forEach(u=>urls.push(u))});
   let i=0;const next=()=>{if(i>=urls.length)return;fetch(urls[i++]).catch(()=>{}).finally(()=>setTimeout(next,150))};next()}
 
 /* ============ التخزين ============ */
@@ -1834,7 +1847,7 @@ function renderFocus(){
   const ls=lastS(it.id,tk);const hh=(S.h[it.id]||[]).filter(x=>x.d!==tk);const lw=hh[hh.length-1];
   let h=`<div class="fhead"><button class="x" data-act="fclose" aria-label="إغلاق">×</button><span class="num ftime" id="elT2">${a.t0?mmss((Date.now()-a.t0)/1000):''}</span><button class="fend" data-act="ffinish">${T('إنهاء','Finish')}</button></div>
     <div class="fseg">${sess.items.map((x,k)=>`<button data-act="fgo" data-i="${k}" aria-label="${EX[x.id].n}"><i class="${a.done[k].every(Boolean)?'done':k===i?'cur':''}"></i></button>`).join('')}</div>
-    <div class="ftop"><div><p class="fmeta">${T('تمرين','Exercise')} ${i+1} ${T('من','of')} ${n}</p><h2 class="fname">${e.n}</h2><p class="fmeta">${it.sets} × ${it.reps} ${it.unit} · ${T('راحة','rest')} ${mmss(it.rest)}</p></div>${EXG[it.id]?thumb(it.id):''}</div>
+    ${clip(it.id,`<h2 class="fname">${e.n}</h2>`)}<div class="ftop ${CLIPS[it.id]?'hc':''}"><div><p class="fmeta">${T('تمرين','Exercise')} ${i+1} ${T('من','of')} ${n}</p><h2 class="fname">${e.n}</h2><p class="fmeta">${it.sets} × ${it.reps} ${it.unit} · ${T('راحة','rest')} ${mmss(it.rest)}</p></div>${EXG[it.id]&&!CLIPS[it.id]?thumb(it.id):''}</div>
     <div class="fquick">${moveBtn(it.id)}<button class="mvbtn" data-act="exinfo" data-k="${it.id}">${T('سجل التمرين','History')}</button>${!done.some(Boolean)&&SLOTS[it.slot]&&SLOTS[it.slot][eqKey()].length>1?`<button class="mvbtn" data-act="swap" data-i="${i}">${T('بدّل','Swap')}</button>`:''}</div>`;
   if(!all){const r=draftR(a,i);const tgt=ls&&ls.s[j0]?ls.s[j0]:null;
     h+=`<div class="pad"><div class="padr">
@@ -1866,7 +1879,7 @@ function exInfo(id){const e=EX[id];const L=((S.sl||{})[id]||[]);const H=(S.h||{}
   const inc=iron&&wt?incOf(id):0;const opts=e.u==='db'?[1,2,2.5,4]:[1.25,2.5,5,7,10];
   return`<div class="fhead"><button class="x" data-act="exclose" aria-label="إغلاق">×</button><span></span><span style="width:44px"></span></div>
     <div class="ftop"><div><p class="fmeta">${MG[EXG[id]]||''}</p><h2 class="fname">${e.n}</h2></div></div>
-    <div class="fart">${EXG[id]?muscleArt(EXG[id],1):''}${moveBtn(id)}</div>
+    ${clip(id)}<div class="fart" ${CLIPS[id]?'style="margin-top:12px"':''}>${EXG[id]?muscleArt(EXG[id],1):''}${moveBtn(id)}</div>
     ${wt?`<div class="stats" style="grid-template-columns:repeat(3,1fr);margin-top:14px"><div class="stat"><b class="num">${iron?fmt(S.w[id]):'–'}</b><span>${T('وزنك الآن','Current')}</span></div><div class="stat"><b class="num">${S.pr&&S.pr[id]?fmt(S.pr[id]):'–'}</b><span>${T('أعلى وزن','Best')}</span></div><div class="stat"><b class="num">${be?Math.round(be):'–'}</b><span>${T('أقصى تكرار واحد تقديري','Est. 1-rep max')}</span></div></div>`:''}
     ${ch}<div class="card" style="margin-top:14px"><h3>${T('طريقة الأداء','How to do it')}</h3><p class="muted">${e.c}</p></div>
     <div class="card"><h3>${T('آخر مراتك','Recent sessions')}</h3>${L.length?L.slice(-6).reverse().map(x=>`<div class="kv"><span>${dstr(fromKey(x.d),{day:'numeric',month:'long'})}</span><b class="setl">${x.s.map(([w,r])=>`<span class="num">${setTxt(w,r,e.u==='time'?'ثانية':'')}</span>`).join('')}</b></div>`).join(''):`<p class="muted">${T('من تمرينك الجاي تنحفظ هنا كل مجموعة بوزنها وتكراراتها.','From your next workout, every set is saved here with its weight and reps.')}</p>`}</div>
@@ -1880,8 +1893,8 @@ function libList(){const q=norm(LIBQ.trim());let o='';for(const g in MG){if(LIBG
 function libPage(){return`<div class="fhead"><button class="x" data-act="exclose" aria-label="إغلاق">×</button><span></span><span style="width:44px"></span></div><h2 class="fname">${T('مكتبة التمارين','Exercise library')}</h2>
   <input class="inp" id="libQ" type="search" placeholder="${T('ابحث عن تمرين أو عضلة','Search exercises or muscles')}" value="${esc(LIBQ)}" style="margin:14px 0 10px"><div class="hchips"><button class="chip ${LIBG?'':'on'}" data-act="libg" data-v="">${T('الكل','All')}</button>${Object.keys(MG).map(g=>`<button class="chip ${LIBG===g?'on':''}" data-act="libg" data-v="${g}">${MG[g]}</button>`).join('')}</div><div id="libL">${libList()}</div>`}
 let EXST=[];function exOpen(x){EXST.push(x);exDraw()}
-function exDraw(){const o=document.getElementById('exOv');const x=EXST[EXST.length-1];if(!x){o.classList.remove('show');if(FOC===null)document.body.style.overflow='';return}
-  document.getElementById('exBox').innerHTML=tr(x==='lib'?libPage():exInfo(x));o.classList.add('show');document.body.style.overflow='hidden';o.scrollTo(0,0)}
+function exDraw(){const o=document.getElementById('exOv');const x=EXST[EXST.length-1];if(!x){o.classList.remove('show');document.getElementById('exBox').innerHTML='';mountClips();if(FOC===null)document.body.style.overflow='';return}
+  document.getElementById('exBox').innerHTML=tr(x==='lib'?libPage():exInfo(x));mountClips();o.classList.add('show');document.body.style.overflow='hidden';o.scrollTo(0,0)}
 document.addEventListener('input',e=>{if(e.target.id==='libQ'){LIBQ=e.target.value;document.getElementById('libL').innerHTML=tr(libList())}});
 function openFocus(k){XO=undefined;const a=ensureAct();if(!a.t0)a.t0=Date.now();keepAwake(true);FOC=k!=null?k:firstOpen(a);save();
   document.getElementById('focusOv').classList.add('show');document.body.style.overflow='hidden';render()}
@@ -1901,7 +1914,7 @@ function render(){
   document.querySelectorAll('.tabs button').forEach(b=>b.classList.toggle('on',b.dataset.tab===TAB));
   app.innerHTML=tr(TAB==='today'?renderToday():TAB==='week'?renderWeek():TAB==='progress'?renderProgress():renderSettings());
   const sb=sbarHTML();document.getElementById('sbarHost').innerHTML=tr(sb);document.body.classList.toggle('has-bar',!!sb);
-  if(FOC!==null&&S.act){document.getElementById('focusBox').innerHTML=tr(renderFocus())}else if(FOC!==null){closeFocus()}
+  if(FOC!==null&&S.act){document.getElementById('focusBox').innerHTML=tr(renderFocus());mountClips()}else if(FOC!==null){closeFocus()}
   ANIM=false}
 
 document.addEventListener('click',e=>{
