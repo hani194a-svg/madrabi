@@ -12,9 +12,6 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/svg+xml" href="logo.svg">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
-<link rel="preload" as="font" type="font/woff2" crossorigin href="f/tajawal-500-arabic.2a5446b9.woff2">
-<link rel="preload" as="font" type="font/woff2" crossorigin href="f/tajawal-700-arabic.ab2e4bbd.woff2">
-<link rel="preload" as="font" type="font/woff2" crossorigin href="f/barlowcondensed-700-latin.4cdd4b39.woff2">
 <style>@font-face { font-family: 'Lalezar'; font-style: normal; font-weight: 400; font-display: swap; src: url(f/lalezar-400-arabic.81402219.woff2) format('woff2'); unicode-range: U+0600-06FF, U+0750-077F, U+0870-0891, U+0897-08E1, U+08E3-08FF, U+200C-200E, U+2010-2011, U+204F, U+2E41, U+FB50-FDFF, U+FE70-FE74, U+FE76-FEFC, U+102E0-102FB, U+10E60-10E7E, U+10EC2-10EC7, U+10EC9-10EEE, U+10EF0-10EFF, U+1EE00-1EE03, U+1EE05-1EE1F, U+1EE21-1EE22, U+1EE24, U+1EE27, U+1EE29-1EE32, U+1EE34-1EE37, U+1EE39, U+1EE3B, U+1EE42, U+1EE47, U+1EE49, U+1EE4B, U+1EE4D-1EE4F, U+1EE51-1EE52, U+1EE54, U+1EE57, U+1EE59, U+1EE5B, U+1EE5D, U+1EE5F, U+1EE61-1EE62, U+1EE64, U+1EE67-1EE6A, U+1EE6C-1EE72, U+1EE74-1EE77, U+1EE79-1EE7C, U+1EE7E, U+1EE80-1EE89, U+1EE8B-1EE9B, U+1EEA1-1EEA3, U+1EEA5-1EEA9, U+1EEAB-1EEBB, U+1EEF0-1EEF1; }
 @font-face { font-family: 'Lalezar'; font-style: normal; font-weight: 400; font-display: swap; src: url(f/lalezar-400-latin.6f3b5799.woff2) format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
 @font-face { font-family: 'Tajawal'; font-style: normal; font-weight: 400; font-display: swap; src: url(f/tajawal-400-arabic.27fee47d.woff2) format('woff2'); unicode-range: U+0600-06FF, U+0750-077F, U+0870-0891, U+0897-08E1, U+08E3-08FF, U+200C-200E, U+2010-2011, U+204F, U+2E41, U+FB50-FDFF, U+FE70-FE74, U+FE76-FEFC, U+102E0-102FB, U+10E60-10E7E, U+10EC2-10EC7, U+10EC9-10EEE, U+10EF0-10EFF, U+1EE00-1EE03, U+1EE05-1EE1F, U+1EE21-1EE22, U+1EE24, U+1EE27, U+1EE29-1EE32, U+1EE34-1EE37, U+1EE39, U+1EE3B, U+1EE42, U+1EE47, U+1EE49, U+1EE4B, U+1EE4D-1EE4F, U+1EE51-1EE52, U+1EE54, U+1EE57, U+1EE59, U+1EE5B, U+1EE5D, U+1EE5F, U+1EE61-1EE62, U+1EE64, U+1EE67-1EE6A, U+1EE6C-1EE72, U+1EE74-1EE77, U+1EE79-1EE7C, U+1EE7E, U+1EE80-1EE89, U+1EE8B-1EE9B, U+1EEA1-1EEA3, U+1EEA5-1EEA9, U+1EEAB-1EEBB, U+1EEF0-1EEF1; }
@@ -452,6 +449,108 @@ body::before{content:"";position:fixed;left:0;right:0;top:0;height:env(safe-area
 
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}.ph .b{display:none}}
 
+
+/* ==================== نظام التصميم 4: بأسلوب تطبيقات أبل ==================== */
+:root{--f-ui:-apple-system,"SF Arabic","SF Pro Text","Tajawal",sans-serif;--f-disp:-apple-system,"SF Arabic","SF Pro Display","Tajawal",sans-serif;
+  --f-num:ui-rounded,"SF Pro Rounded",-apple-system,"Tajawal",sans-serif;
+  --bg:#F2F2F7;--s1:#FFF;--s2:#EFEFF4;--s3:#D8D8DE;--ink:#000;--mut:#62626A;--dim:#6E6E76;--line:rgba(60,60,67,.16);--body:#D4D4DB;--mus:#86BD00;--ibb:#FFF;--glass:rgba(255,255,255,.78);--sh:none;
+  --r1:10px;--r2:16px;--r3:22px}
+:root[lang="en"]{--f-disp:-apple-system,"SF Pro Display","Tajawal",sans-serif}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#000;--s1:#1C1C1E;--s2:#2C2C2E;--s3:#3A3A3C;--ink:#FFF;--mut:#A1A1A8;--dim:#98989F;--line:rgba(84,84,88,.55);--body:#48484C;--mus:#C6F135;--ibb:#3A3A3C;--glass:rgba(36,36,38,.78)}}
+:root[data-theme="dark"]{--bg:#000;--s1:#1C1C1E;--s2:#2C2C2E;--s3:#3A3A3C;--ink:#FFF;--mut:#A1A1A8;--dim:#98989F;--line:rgba(84,84,88,.55);--body:#48484C;--mus:#C6F135;--ibb:#3A3A3C;--glass:rgba(36,36,38,.78)}
+body{font-size:16px}
+.num{letter-spacing:0;font-size:1.02em}
+.wrap{padding:6px 20px calc(120px + env(safe-area-inset-bottom,0px))}
+body.has-bar .wrap{padding-bottom:calc(200px + env(safe-area-inset-bottom,0px))}
+.top{margin:6px 0 18px;align-items:flex-end}
+.top h1,[lang="en"] .top h1{font:700 34px/1.15 var(--f-disp);text-transform:none;letter-spacing:0}
+.top .sub{font:600 13px/1.4 var(--f-ui);margin:0 0 2px}
+.streak{background:var(--s1);padding:8px 13px}.streak b{font-size:17px}
+[lang="en"] .hero h2,[lang="en"] .fname,[lang="en"] .celebrate h1,[lang="en"] .hello h1,[lang="en"] .card h3,[lang="en"] .sec-t{text-transform:none;letter-spacing:0}
+.hero h2,.fname,.phase,.celebrate h1,.hello h1,.zcap{font-weight:700}
+.sec-t,[lang="en"] .sec-t{font:700 20px/1.3 var(--f-ui);color:var(--ink);margin:28px 2px 10px}
+/* أيام الأسبوع */
+#app>.strip{margin:0 0 20px}
+.strip>div{font-size:12px;font-weight:500;flex-direction:column-reverse;gap:7px}
+.dot{width:38px;height:38px;box-shadow:none;background:var(--s1);color:var(--mut)}
+.dot.away,.dot.miss{background:none}
+.strip .today .dot:not(.done){box-shadow:inset 0 0 0 2.5px var(--acc-ink);color:var(--ink)}
+/* تنبيهات: قائمة واحدة */
+.alerts{gap:0;background:var(--s1);border-radius:var(--r3);overflow:hidden;margin-bottom:18px}
+.al{background:none;border-radius:0;padding:10px 10px 10px 16px;min-height:60px}[dir="rtl"] .al{padding:10px 16px 10px 10px}
+.al+.al,.alx+.al{border-top:1px solid var(--line)}
+.al .at b{font-size:15px}.al .at small{font-size:13px}.al .ab{font-size:14px}.al .aq{font-size:14px;color:var(--acc-ink)}.al .ad{width:9px;height:9px}
+.alx{margin:0;padding:0 34px 12px;font-size:13px}
+/* التمرين: بدون إطار، العنوان على الصفحة نفسها */
+.hero{padding:20px;margin-bottom:14px}
+.badge{font-size:14px}.hero-top small{font-size:13px}
+.hero h2{font-size:28px}.mline{font-size:15px;margin-bottom:18px;line-height:1.5}.hero p{font-size:15px}
+.hstats{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:0;margin:4px 0 18px}
+.hstats div{align-items:flex-start;gap:4px;padding-inline-start:14px;border-inline-start:1px solid var(--line)}.hstats div:first-child{padding-inline-start:0;border:0}
+.hstats b{font-size:30px;font-weight:700}.hstats span{font-size:13px}
+.tipline{font-size:14px;margin-bottom:18px}
+.btn{min-height:54px;border-radius:999px;font-size:17px;font-weight:600}
+.link{font-size:16px}.awaybtn{margin-bottom:-8px}
+.steps li{padding:12px 0;font-size:16px}.steps li span{font-size:15px}
+/* قوائم */
+.xh{padding:10px 16px;gap:14px;min-height:72px}
+.xt{gap:2px}.xt b{font-size:17px;font-weight:600}.xt small{font-size:14px}
+.xs{font-size:16px;font-weight:600}
+.xi{border:0;position:relative}.xi+.xi::before{content:"";position:absolute;top:0;inset-inline-start:82px;inset-inline-end:0;height:1px;background:var(--line)}
+.xi.open{background:none}.xi.open .xh{padding-bottom:6px}
+.xb{padding:0 16px 18px}.xb .xm{font-size:14px;margin:8px 0 10px}
+.wrow,.warm .wl span,.cue,.xi.open .set,.set,.rate button{background:var(--s2)}
+.wrow{border-radius:18px}.wrow .ib{background:var(--ibb)}
+.ib{border-radius:50%}
+.set,.xi.open .set{border-radius:50%;width:54px;height:54px;font-size:19px}.set.on,.xi.open .set.on,.rate button.on{background:var(--acc)}
+.rate button{border-radius:999px;font-size:14.5px}
+.last,.warm,.cue,.rate-q{font-size:14px}
+.mth{flex:none;width:52px;height:52px;border-radius:14px;background:var(--s2);display:grid;place-items:center;overflow:hidden}
+.mth svg{width:100%;height:100%;display:block}
+.mth.ic{color:var(--acc-ink)}.mth.ic svg{width:26px;height:26px}
+.mth.ok{background:var(--acc);color:var(--on-acc);font-size:22px;font-weight:700}
+.xi.cc .cbtn{min-height:36px;font-size:15px;font-weight:600;background:var(--s2);color:var(--acc-ink)}
+.mvbtn{display:inline-flex;align-items:center;gap:7px;min-height:44px;padding:0 16px;border:0;border-radius:999px;background:var(--s2);color:var(--acc-ink);font:600 15px/1 var(--f-ui)}
+.hero .mvbtn{margin:0 0 10px}
+.ctag{background:color-mix(in srgb,var(--acc) 20%,transparent);color:var(--acc-ink);font-size:12px}
+/* بطاقات عامة */
+.card,.weekbox{padding:18px 16px;margin-bottom:14px}
+.card h3,[lang="en"] .card h3{font-size:17px;font-weight:700;margin-bottom:8px}
+.subsec h3{font-size:16px}
+.kv{font-size:16px;padding:12px 0}
+.weekbox .wh{margin-bottom:12px}.weekbox .wh b{font-size:17px}.weekbox .wh span{font-size:14px}
+.wkm{font-size:14px;gap:6px 22px}.wkm b{font-size:19px}.wkn{font-size:14px;margin:0;padding-top:12px;border-top:1px solid var(--line)}
+/* جدولي: قائمة واحدة */
+.wday{margin:0;border-radius:0;position:relative}
+:not(.wday)+.wday{border-radius:var(--r3) var(--r3) 0 0}
+.wday:not(:has(+.wday)){border-radius:0 0 var(--r3) var(--r3);margin-bottom:16px}
+.wday+.wday::before{content:"";position:absolute;top:0;inset-inline-start:66px;inset-inline-end:0;height:1px;background:var(--line)}
+.wday>button{padding:11px 16px;gap:14px;min-height:64px}
+.wday .ic{width:36px;height:36px}.wday .dn b{font-size:17px}.wday .dn small{font-size:14px}
+.wday.is-today{box-shadow:none}.wday.is-today .ic{background:var(--acc);color:var(--on-acc)}.wday.is-today .dn b{color:var(--acc-ink)}
+.rowbtn{border-radius:var(--r3);padding:14px 16px}.rowbtn .rt b{font-size:16px}.rowbtn .rt small{font-size:14px}
+/* تقدّمي */
+.stats{gap:0;background:var(--s1);border-radius:var(--r3);padding:16px 0;margin-bottom:14px}
+.stat{background:none;border-radius:0;padding:2px 4px}.stat+.stat{border-inline-start:1px solid var(--line)}
+.stat b{font-size:28px}.stat span{font-size:12.5px}
+.prow{padding:12px 0}.prow .pn{font-size:16px}.prow .pn small{font-size:13.5px}.prow .pw b{font-size:20px}.prow .pw{font-size:14px}
+.chip{border-radius:999px;font-size:15px}.chips:not(.mchips){gap:8px}
+.inp{border-radius:14px}
+.mchips span{font-size:14px}
+/* الشريط السفلي العائم */
+.tabs{left:16px;right:16px;bottom:max(14px,calc(env(safe-area-inset-bottom,0px) - 8px));max-width:420px;margin:0 auto;padding:5px;border-radius:999px;background:var(--glass);
+  -webkit-backdrop-filter:blur(22px) saturate(1.7);backdrop-filter:blur(22px) saturate(1.7);box-shadow:0 0 0 .5px var(--line),0 8px 30px rgba(0,0,0,.22)}
+.tabs button{min-height:54px;border-radius:999px;font-size:11px;padding:7px 2px 5px;color:var(--ink)}
+.tabs button.on{background:color-mix(in srgb,var(--ink) 10%,transparent);color:var(--acc-ink)}
+.sbar{bottom:calc(max(14px,env(safe-area-inset-bottom,0px) - 8px) + 74px);padding:0 16px}
+.sbar>div{border-radius:999px;max-width:420px;padding:8px 8px 8px 20px;background:var(--s2)}[dir="rtl"] .sbar>div{padding:8px 20px 8px 8px}
+/* نوافذ ووضع التركيز */
+.sheet{border-radius:34px 34px 0 0;padding-top:28px}.sheet .t{font-weight:600}.sheet .nx,.sheet .lbl{font-size:16px}
+.feel button{border-radius:18px}
+.fart{padding:18px 14px;gap:12px}.fart .mvbtn{background:var(--s2)}
+.mart{display:flex;justify-content:center;gap:34px}.mart svg{height:min(230px,27vh);width:auto}
+.fw{border-radius:999px;padding:10px}.fw .wv b{font-size:50px}.fsets .set{height:64px;border-radius:999px;width:auto}
+.fname{font-size:28px}.fmeta{font-size:16px}
 </style>
 </head>
 <body>
@@ -683,6 +782,19 @@ function eqSVG(k,cls){const q=EQMAP[k]||k;return`<svg class="eq ${cls||''}" view
 
 /* ============ صور التمارين (قاعدة بيانات مفتوحة للعامة) ============ */
 const PHD={"squat": ["p/squat_0.c8a57d41.webp", "q/squat_1.cb51612e.webp"], "fsquat": ["p/fsquat_0.4df6d47c.webp", "q/fsquat_1.f6655202.webp"], "legpress": ["p/legpress_0.0e3ba193.webp", "q/legpress_1.ac033708.webp"], "goblet": ["p/goblet_0.7cf1942d.webp", "q/goblet_1.73ffd38f.webp"], "lunge": ["p/lunge_0.0c30bb2f.webp", "q/lunge_1.36f5be02.webp"], "split": ["p/split_0.bbc8c2fd.webp", "q/split_1.695d67ca.webp"], "rdl": ["p/rdl_0.71ac85e0.webp", "q/rdl_1.41b3a8c7.webp"], "deadlift": ["p/deadlift_0.595174c3.webp", "q/deadlift_1.369b4182.webp"], "dbrdl": ["p/dbrdl_0.1a8e6d2f.webp", "q/dbrdl_1.ac988049.webp"], "hipthrust": ["p/hipthrust_0.66516050.webp", "q/hipthrust_1.03799c3a.webp"], "dbthrust": ["p/dbthrust_0.2b47bbc4.webp", "q/dbthrust_1.b0e7be62.webp"], "legcurl": ["p/legcurl_0.08516c92.webp", "q/legcurl_1.cd88615e.webp"], "calf": ["p/calf_0.c1b63d50.webp", "q/calf_1.7f5540f0.webp"], "dbcalf": ["p/dbcalf_0.cfbca5ff.webp", "q/dbcalf_1.5a4b5b30.webp"], "bench": ["p/bench_0.3662ab71.webp", "q/bench_1.667cc9ef.webp"], "dbbench": ["p/dbbench_0.e9f12022.webp", "q/dbbench_1.52a4f70c.webp"], "incdb": ["p/incdb_0.93955119.webp", "q/incdb_1.2276f459.webp"], "incbar": ["p/incbar_0.d7f79b06.webp", "q/incbar_1.67ad1b7d.webp"], "ohp": ["p/ohp_0.21c1ed8d.webp", "q/ohp_1.14b5673c.webp"], "dbohp": ["p/dbohp_0.2f13f8d2.webp", "q/dbohp_1.fa3c7a72.webp"], "lateral": ["p/lateral_0.5639144c.webp", "q/lateral_1.640bd288.webp"], "row": ["p/row_0.bf7df4b1.webp", "q/row_1.76eae3d9.webp"], "cablerow": ["p/cablerow_0.69a0c787.webp", "q/cablerow_1.7dc2a795.webp"], "dbrow": ["p/dbrow_0.6ebe27f1.webp", "q/dbrow_1.59a7b0f4.webp"], "pulldown": ["p/pulldown_0.92ad60a6.webp", "q/pulldown_1.10c908a1.webp"], "pullover": ["p/pullover_0.5abac9e8.webp", "q/pullover_1.81db6dd5.webp"], "facepull": ["p/facepull_0.abcfc387.webp", "q/facepull_1.d76b0247.webp"], "reardelt": ["p/reardelt_0.f917c00e.webp", "q/reardelt_1.24436a55.webp"], "curl": ["p/curl_0.8a0d793d.webp", "q/curl_1.5e4aacab.webp"], "hammer": ["p/hammer_0.8e129a7b.webp", "q/hammer_1.b6c27c11.webp"], "pushdown": ["p/pushdown_0.044f8836.webp", "q/pushdown_1.22caf07c.webp"], "ohtri": ["p/ohtri_0.096b7194.webp", "q/ohtri_1.1863dd79.webp"], "hacksquat": ["p/hacksquat_0.bc005028.webp", "q/hacksquat_1.89eb2316.webp"], "smithsquat": ["p/smithsquat_0.fdc71492.webp", "q/smithsquat_1.72956103.webp"], "legext": ["p/legext_0.d415c83e.webp", "q/legext_1.e9287dc7.webp"], "seatedcurl": ["p/seatedcurl_0.ffc24a82.webp", "q/seatedcurl_1.1716b73d.webp"], "backext": ["p/backext_0.c356e678.webp", "q/backext_1.1f0196be.webp"], "legpresscalf": ["p/legpresscalf_0.46d782ea.webp", "q/legpresscalf_1.4c0d6c0d.webp"], "chestpress": ["p/chestpress_0.0b76e5a6.webp", "q/chestpress_1.52f439b1.webp"], "incpressm": ["p/incpressm_0.4eb8d2a3.webp", "q/incpressm_1.eab6d2e4.webp"], "shoulderpressm": ["p/shoulderpressm_0.ca858b96.webp", "q/shoulderpressm_1.52987952.webp"], "pecdeck": ["p/pecdeck_0.5522d863.webp", "q/pecdeck_1.13c1926a.webp"], "rowm": ["p/rowm_0.739d36df.webp", "q/rowm_1.6341d4ab.webp"], "highrow": ["p/highrow_0.48b67b71.webp", "q/highrow_1.71938a46.webp"], "vpulldown": ["p/vpulldown_0.6d8d6676.webp", "q/vpulldown_1.f41d9aba.webp"], "lateralm": ["p/lateralm_0.a99982b3.webp", "q/lateralm_1.e7d47edd.webp"], "reardeltm": ["p/reardeltm_0.bd73f93c.webp", "q/reardeltm_1.d07e8b37.webp"], "cablecurl": ["p/cablecurl_0.572560ef.webp", "q/cablecurl_1.5e800c98.webp"], "cableoh": ["p/cableoh_0.310ade38.webp", "q/cableoh_1.4f3cc47d.webp"], "abm": ["p/abm_0.12f2fed3.webp", "q/abm_1.c48c3910.webp"], "plank": ["p/plank_0.b3f05fc0.webp", "q/plank_1.6eb97a8f.webp"], "crunch": ["p/crunch_0.41d6bf16.webp", "q/crunch_1.fa179c48.webp"], "elliptical": ["p/elliptical_0.d24057c4.webp", "q/elliptical_1.47da0ed3.webp"], "treadmill": ["p/treadmill_0.e3e522d9.webp", "q/treadmill_1.6b03d483.webp"], "bike": ["p/bike_0.a3519008.webp", "q/bike_1.0ddc5b06.webp"], "rower": ["p/rower_0.0dcde342.webp", "q/rower_1.e856b59d.webp"], "stairs": ["p/stairs_0.1f353e7f.webp", "q/stairs_1.b1ce61e8.webp"], "walk": ["p/walk_0.c4fdd78c.webp", "q/walk_1.857cc856.webp"]};const PHT={"squat": "t/squat.4776d0ec.webp", "fsquat": "t/fsquat.07258dc6.webp", "legpress": "t/legpress.36bf089b.webp", "goblet": "t/goblet.39563197.webp", "lunge": "t/lunge.09941454.webp", "split": "t/split.3203b5d2.webp", "rdl": "t/rdl.8ca09fa7.webp", "deadlift": "t/deadlift.34f2646b.webp", "dbrdl": "t/dbrdl.e1010279.webp", "hipthrust": "t/hipthrust.1bea65a7.webp", "dbthrust": "t/dbthrust.0d63b3eb.webp", "legcurl": "t/legcurl.724a8e0e.webp", "calf": "t/calf.7049ce7d.webp", "dbcalf": "t/dbcalf.3adae8fc.webp", "bench": "t/bench.adf9497e.webp", "dbbench": "t/dbbench.c54ba5ec.webp", "incdb": "t/incdb.534aec14.webp", "incbar": "t/incbar.1f026ddb.webp", "ohp": "t/ohp.356976c4.webp", "dbohp": "t/dbohp.3a779c64.webp", "lateral": "t/lateral.815513ad.webp", "row": "t/row.2936f650.webp", "cablerow": "t/cablerow.65dffad3.webp", "dbrow": "t/dbrow.f65f041d.webp", "pulldown": "t/pulldown.e053bd82.webp", "pullover": "t/pullover.cf2d9a0b.webp", "facepull": "t/facepull.907f2d1f.webp", "reardelt": "t/reardelt.f73a873d.webp", "curl": "t/curl.a58eb678.webp", "hammer": "t/hammer.13ba916c.webp", "pushdown": "t/pushdown.7bf2c2db.webp", "ohtri": "t/ohtri.58ddc2ad.webp", "hacksquat": "t/hacksquat.8703c34a.webp", "smithsquat": "t/smithsquat.7453e966.webp", "legext": "t/legext.a9365edd.webp", "seatedcurl": "t/seatedcurl.a6c95e32.webp", "backext": "t/backext.884f0078.webp", "legpresscalf": "t/legpresscalf.7750acad.webp", "chestpress": "t/chestpress.762acef5.webp", "incpressm": "t/incpressm.160c2393.webp", "shoulderpressm": "t/shoulderpressm.b270b2ff.webp", "pecdeck": "t/pecdeck.2daffe0a.webp", "rowm": "t/rowm.76dea153.webp", "highrow": "t/highrow.b7a9f9b8.webp", "vpulldown": "t/vpulldown.cb433a7b.webp", "lateralm": "t/lateralm.a46aaddb.webp", "reardeltm": "t/reardeltm.c7d3dd75.webp", "cablecurl": "t/cablecurl.fdd0d27f.webp", "cableoh": "t/cableoh.bebc744e.webp", "abm": "t/abm.0bc55fca.webp", "plank": "t/plank.452ca330.webp", "crunch": "t/crunch.518170ca.webp", "elliptical": "t/elliptical.87e7fc3c.webp", "treadmill": "t/treadmill.4300b310.webp", "bike": "t/bike.9120b60c.webp", "rower": "t/rower.80415f7b.webp", "stairs": "t/stairs.9d45de0e.webp", "walk": "t/walk.78b5e7ab.webp"};
+const THB={};
+function muscleArt(g,big){const side=['back','hams','triceps','calves'].includes(g)?'P':'A';
+  if(!document.getElementById('mbody')){const el=document.createElement('div');el.id='mbody';el.style.cssText='position:absolute;width:0;height:0;overflow:hidden';let o='';
+    ['A','P'].forEach(sd=>{const by={};BODYP[sd].forEach(([q,ps])=>{(by[q||'x']=by[q||'x']||[]).push(...ps)});
+      o+=`<symbol id="mb${sd}" overflow="visible">${Object.values(by).flat().map(d=>`<path d="${d}"/>`).join('')}</symbol>`;
+      for(const q in by){o+=`<symbol id="m${sd}-${q}" overflow="visible">${by[q].map(d=>`<path d="${d}"/>`).join('')}</symbol>`;
+        let x0=1e9,y0=1e9,x1=-1e9,y1=-1e9;by[q].forEach(d=>{const n=(d.match(/-?[\d.]+/g)||[]).map(Number);for(let i=0;i+1<n.length;i+=2){x0=Math.min(x0,n[i]);x1=Math.max(x1,n[i]);y0=Math.min(y0,n[i+1]);y1=Math.max(y1,n[i+1])}});
+        const z=Math.max(x1-x0,y1-y0,560)*1.12;THB[sd+q]=[(x0+x1)/2-z/2,(y0+y1)/2-z/2,z,z].map(Math.round).join(' ')}});
+    el.innerHTML=`<svg>${o}</svg>`;document.body.appendChild(el)}
+  const one=(sd,vb,lab)=>`<svg viewBox="${vb}" aria-hidden="true"><use href="#mb${sd}" fill="var(--body)"/><use href="#m${sd}-${g}" fill="var(--mus)"/></svg>`;
+  return big?`<div class="mart">${one('A','-20 -20 1040 1995')}${one('P','-20 -20 1040 2240')}</div>`:`<span class="mth">${one(side,THB[side+g])}</span>`}
+const thumb=id=>EXG[id]?muscleArt(EXG[id]):`<span class="mth ic"><svg viewBox="0 0 24 24"><use href="#i-cardio"/></svg></span>`;
+const moveBtn=k=>PHD[k]?`<button class="mvbtn" data-act="zoom" data-k="${k}"><svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.5v15l12.5-7.5z"/></svg>${T('شاهد الحركة','Watch the movement')}</button>`:'';
 function photo(k,cls){const p=PHD[k];if(!p||!p.length)return'';const c=cls||'';const oe='onerror="this.style.display=\'none\'"';
   if(c.includes('nz')&&!c.includes('zbig')){const th=(typeof PHT!=='undefined'&&PHT[k])||p[0];   // مصغّرة ثابتة وخفيفة
     return`<div class="ph nz" role="img" aria-label="${T('حركة التمرين','Exercise movement')}"><img src="${th}" alt="" width="128" height="96" loading="lazy" decoding="async" ${oe}></div>`}
@@ -1154,7 +1266,6 @@ function weekBox(){
   const metrics=walk?`<span><b class="num">${cD}</b>${T('دقيقة مشي','min walking')}</span><span><b class="num">${fmt(Math.round(kmW*10)/10)}</b>${T('كم','km')}</span>`
     :`<span><b class="num">${ironD}/${ironP}</b>${T('أوزان','lifting')}</span><span><b class="num">${cD}</b>${T('دقيقة كارديو','min cardio')}</span>`;
   let h=`<div class="weekbox"><div class="wh"><b>الأسبوع ${w}${isDeload(w)?'، استشفاء':''}</b><span>${T('حمّلت','Loaded')} <b class="num" style="color:var(--ink)">${done}</b> ${T('من','of')} <span class="num">${goal}</span></span></div>
-    ${bar}
     <div class="wkm">${metrics}<span><b class="num">${streak()}</b>${T('يوم سلسلة','day streak')}</span></div>
     ${nextPlateLine()}<div class="strip">`;
   for(let i=0;i<7;i++){const d=addDays(ws,i);const k=dkey(d);const it=st.sched[i];const L=S.logs[k];const pre=d<fromKey(S.p.start);
@@ -1169,7 +1280,7 @@ function weekBox(){
 function greeting(){const h=new Date().getHours();return h<12?'صباح الخير':h<17?'يعطيك العافية':'مساء الخير'}
 function header(title,sub,showStreak){
   const st=streak();
-  return`<div class="top">${LOGO}<div class="t"><h1>${title}</h1>${sub?`<p class="sub">${sub}</p>`:''}</div>
+  return`<div class="top">${LOGO}<div class="t">${sub?`<p class="sub">${sub}</p>`:''}<h1>${title}</h1></div>
    ${showStreak?`<div class="streak ${st>=3?'hot':''}" title="سلسلة الأيام"><svg><use href="#flame"/></svg><b class="num">${st}</b></div>`:''}</div>`}
 
 function backupDue(){const n=Object.keys(S.logs||{}).length;if(n<3)return false;const now=Date.now();
@@ -1196,7 +1307,9 @@ function scheduleNote(){const w=weekOf(new Date());const st=weekState(w);const t
     btn:`<button class="aq" data-act="alx" aria-expanded="${ALX}">${ALX?T('أخفِ','Hide'):T('تفاصيل','Details')}</button><button class="aq" data-act="sdropall">${T('تجاوز الكل','Skip all')}</button>`});
   if(ALX)h+=`<div class="alx">${list.map(it=>`<div>${itemTitle(it,w)} (${DAYS[it.baseDay]}) ← ${dest(where(it))}</div>`).join('')}</div>`;
   return h}
-function renderToday(){return renderToday0()+weekBox()}
+function renderToday(){const w=weekBox();const i=w.indexOf('<div class="strip">');const strip=w.slice(i,-6);const box=w.slice(0,i)+'</div>';
+  const h=renderToday0();const k=h.indexOf('</div>',h.indexOf('<div class="streak'))+6;const e=h.indexOf('</div>',k)+6;   // بعد الرأس مباشرة
+  return h.slice(0,e)+strip+h.slice(e)+`<div class="sec-t">${T('هالأسبوع','This week')}</div>`+box}
 function renderToday0(){
   const now=new Date();const tk=dkey(now);
   const sess=S.act&&S.act.date===tk?S.act.sess:sessionFor(now);
@@ -1234,7 +1347,7 @@ function nextCard(){
 
 function minsTxt(m){return m+' '+(m>=3&&m<=10?'دقائق':'دقيقة')}
 function cardioCard(a,key,title,sub,min,flag,opt){const done=a&&a[flag];
-  return`<div class="xlist"><div class="xi cc ${done?'complete':''}"><div class="xh"><span class="xph">${PHD[key]?photo(key,'nz'):eqSVG(key)}</span>
+  return`<div class="xlist"><div class="xi cc ${done?'complete':''}"><div class="xh">${thumb(key)}
     <span class="xt"><b>${title}</b><small>${minsTxt(min)}${opt?'، اختياري':''}</small></span>
     <button class="cbtn" data-act="ctimer" data-f="${flag}" data-m="${min}" data-l="${title}">${done?T('أعد','Redo'):T('شغّل','Start')}</button></div></div></div>`}
 function tipHTML(sess){const t=coachTip(sess);return`<p class="tipline"><span><b>${t[0]}:</b> ${t[1]}</span></p>`}
@@ -1258,7 +1371,7 @@ function sessionView(sess,tk){
     h+=`<div class="sec-t">التمارين</div>`;
   }else{
     h+=`<div class="hero cardio"><div class="hero-top"><span class="badge"><svg><use href="#i-cardio"/></svg>${S.p.eq==='walk'?T('يوم مشي','Walking day'):'يوم كارديو'}</span><small>${sess.dl?'أسبوع استشفاء':'الأسبوع '+sess.w}</small></div>
-      <h2>${esc(sess.title)}</h2>${tipHTML(sess)}${PHD[sess.mach]?`<div class="hphoto">${photo(sess.mach,'big')}</div>`:eqSVG(sess.mach||'treadmill','eqbig')}
+      <h2>${esc(sess.title)}</h2>${tipHTML(sess)}${PHD[sess.mach]?moveBtn(sess.mach):eqSVG(sess.mach||'treadmill','eqbig')}
       ${!(a&&a.cdone)&&machList().length>1?'<button class="link" data-act="cswap">الجهاز مشغول أو تبي غيره؟ بدّل الجهاز</button>':''}
       <div class="big"><b class="num">${sess.big}</b><span>${sess.bigL}</span></div>
       <ul class="steps">${sess.lines.map(([l,v])=>`<li><span style="color:var(--ink)">${esc(l)}</span>${v?`<span>${esc(v)}</span>`:''}</li>`).join('')}</ul>
@@ -1276,11 +1389,11 @@ function sessionView(sess,tk){
       const done=a?a.done[i]:Array(it.sets).fill(false);const all=done.every(Boolean);const any=done.some(Boolean);
       const e=EX[it.id];const alts=SLOTS[it.slot][eqKey()];const open=i===xo;const cue=CUE.has(i);const cnt=done.filter(Boolean).length;
       h+=`<div class="xi ${all?'complete':''} ${open?'open':''}"><button class="xh" data-act="xopen" data-i="${i}" aria-expanded="${open}">
-        <span class="xn">${all?'✓':i+1}</span><span class="xph">${PHD[it.id]?photo(it.id,'nz'):eqSVG(it.id)}</span>
+        ${all?'<span class="mth ok">✓</span>':thumb(it.id)}
         <span class="xt"><b>${e.n}</b><small>${it.carry?`<span class="ctag">${T('تكملة','Carry-over')}</span>`:''}<span class="num">${it.sets}×${it.reps}</span>${it.w>0?' · <span class="num">'+fmt(it.w)+'</span> كجم':''}${it.unit==='ثانية'?' ثانية':''}</small></span>
         <span class="xs">${cnt}/${it.sets}</span></button>`;
       if(open){
-        h+=`<div class="xb">${PHD[it.id]?`<div class="xbig">${photo(it.id,'big')}</div>`:''}
+        h+=`<div class="xb">${moveBtn(it.id)}
           <div class="xm"><span>${eqLabel(it.id)} · راحة <span class="num">${mmss(it.rest)}</span></span><button class="link" data-act="cue" data-i="${i}" aria-expanded="${cue}">${cue?'أخفِ':'طريقة الأداء'}</button></div>`;
         if(cue)h+=`<div class="cue">${e.c}</div>`;
         if(it.w>0){h+=`<div class="wrow"><button class="ib" data-act="wminus" data-i="${i}" aria-label="أنقص الوزن">−</button>
@@ -1635,7 +1748,7 @@ function renderFocus(){
   let h=`<div class="fhead"><button class="x" data-act="fclose" aria-label="إغلاق">×</button><span>${T('تمرين','Exercise')} <span class="num">${i+1}</span> ${T('من','of')} <span class="num">${n}</span></span>
     <span class="num" id="elT2">${a.t0?mmss((Date.now()-a.t0)/1000):''}</span></div>
     <div class="fseg">${sess.items.map((x,k)=>`<i class="${a.done[k].every(Boolean)?'done':k===i?'cur':''}"></i>`).join('')}</div>
-    <div class="fart ${PHD[it.id]?'phw':''}">${PHD[it.id]?photo(it.id,'big'):eqSVG(it.id)}</div>${EX[it.id].u==='bar'&&it.w>20?`<p class="per" style="color:var(--muted);margin-top:8px">${platesText(it.w)}</p>`:''}
+    <div class="fart">${EXG[it.id]?muscleArt(EXG[it.id],1):eqSVG(it.id)}${moveBtn(it.id)}</div>${EX[it.id].u==='bar'&&it.w>20?`<p class="per" style="color:var(--muted);margin-top:8px">${platesText(it.w)}</p>`:''}
     <h2 class="fname">${e.n}</h2>
     <p class="fmeta"><span class="num">${it.sets}</span> مجموعات، <span class="num">${it.reps}</span> ${it.unit}، راحة <span class="num">${mmss(it.rest)}</span></p>`;
   if(it.w>0){h+=`<div class="fw"><button class="ib" data-act="wminus" data-i="${i}" aria-label="أنقص الوزن">−</button>
