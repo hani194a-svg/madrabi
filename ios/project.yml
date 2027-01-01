@@ -1,0 +1,48 @@
+name: Madrabi
+options:
+  bundleIdPrefix: com.hani
+  deploymentTarget: { iOS: "16.2" }
+settings:
+  base:
+    SWIFT_VERSION: "5.0"
+    MARKETING_VERSION: "1.0"
+    CURRENT_PROJECT_VERSION: "1"
+    TARGETED_DEVICE_FAMILY: "1"
+    CODE_SIGNING_ALLOWED: "NO"
+targets:
+  Madrabi:
+    type: application
+    platform: iOS
+    sources:
+      - App
+      - Shared
+      - { path: web, type: folder }
+    dependencies:
+      - target: MadrabiWidget
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.hani.madrabi
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+    info:
+      path: App/Info.plist
+      properties:
+        CFBundleDisplayName: مدرّبي
+        CFBundleShortVersionString: $(MARKETING_VERSION)
+        CFBundleVersion: $(CURRENT_PROJECT_VERSION)
+        NSSupportsLiveActivities: true
+        UILaunchScreen: {}
+        UISupportedInterfaceOrientations: [UIInterfaceOrientationPortrait]
+  MadrabiWidget:
+    type: app-extension
+    platform: iOS
+    sources: [Widget, Shared]
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.hani.madrabi.widget
+    info:
+      path: Widget/Info.plist
+      properties:
+        CFBundleDisplayName: مدرّبي
+        CFBundleShortVersionString: $(MARKETING_VERSION)
+        CFBundleVersion: $(CURRENT_PROJECT_VERSION)
+        NSExtension: { NSExtensionPointIdentifier: com.apple.widgetkit-extension }

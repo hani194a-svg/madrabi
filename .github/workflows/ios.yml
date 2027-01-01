@@ -1,0 +1,30 @@
+name: iOS app
+on:
+  push: { branches: [ios-app] }
+  workflow_dispatch:
+permissions: { contents: write }
+jobs:
+  build:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Bundle web files
+        run: |
+          mkdir ios/web
+          cp -R index.html logo.svg manifest.webmanifest icon-192.png icon-512.png apple-touch-icon.png p q t f ios/web/
+      - name: Build unsigned app
+        working-directory: ios
+        run: |
+          set -o pipefail
+          brew install xcodegen
+          xcodegen
+          xcodebuild -project Madrabi.xcodeproj -scheme Madrabi -configuration Release -sdk iphoneos \
+            -derivedDataPath build CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO build | tail -60
+          mkdir Payload && cp -R build/Build/Products/Release-iphoneos/Madrabi.app Payload/
+          ls Payload/Madrabi.app Payload/Madrabi.app/PlugIns
+          zip -qry ../madrabi.ipa Payload
+      - name: Publish file
+        env: { GH_TOKEN: "${{ github.token }}" }
+        run: |
+          gh release delete ios --yes --cleanup-tag || true
+          gh release create ios madrabi.ipa --target "$GITHUB_SHA" --title "Madrabi iOS" --notes "Unsigned IPA for sideloading" --latest=false
