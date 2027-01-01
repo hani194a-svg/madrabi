@@ -5,7 +5,8 @@ on:
 permissions: { contents: write }
 jobs:
   build:
-    runs-on: macos-latest
+    strategy: { fail-fast: false, matrix: { os: [macos-15, macos-15-intel] } }
+    runs-on: ${{ matrix.os }}
     steps:
       - uses: actions/checkout@v4
       - name: Bundle web files
@@ -26,5 +27,5 @@ jobs:
       - name: Publish file
         env: { GH_TOKEN: "${{ github.token }}" }
         run: |
-          gh release delete ios --yes --cleanup-tag || true
-          gh release create ios madrabi.ipa --target "$GITHUB_SHA" --title "Madrabi iOS" --notes "Unsigned IPA for sideloading" --latest=false
+          gh release create ios madrabi.ipa --target "$GITHUB_SHA" --title "Madrabi iOS" --notes "Unsigned IPA for sideloading" --latest=false \
+            || gh release upload ios madrabi.ipa --clobber
