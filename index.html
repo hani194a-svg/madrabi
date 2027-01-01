@@ -551,6 +551,50 @@ body.has-bar .wrap{padding-bottom:calc(200px + env(safe-area-inset-bottom,0px))}
 .mart{display:flex;justify-content:center;gap:34px}.mart svg{height:min(230px,27vh);width:auto}
 .fw{border-radius:999px;padding:10px}.fw .wv b{font-size:50px}.fsets .set{height:64px;border-radius:999px;width:auto}
 .fname{font-size:28px}.fmeta{font-size:16px}
+
+/* ---------- شاشة التمرين الاحترافية ---------- */
+.hero.bold{background:var(--acc);color:#0A0A0B;overflow:hidden;--ink:#0A0A0B;--mut:rgba(10,10,11,.7);--line:rgba(10,10,11,.18);--acc-ink:#0A0A0B;padding:22px 20px 18px}
+.hero.bold>*:not(.hart){position:relative}
+.hero.bold h2{font-size:46px;font-weight:800;line-height:1.08;margin:14px 0 8px;max-width:62%}
+.hero.bold .mline{max-width:58%;font-weight:500;min-height:46px}
+.hero.bold .hstats b{font-size:34px;font-weight:800}.hero.bold .tipline::before{background:#0A0A0B}
+.hero.bold .btn{background:#0A0A0B;color:#FFF}.hero.bold .awaybtn{color:rgba(10,10,11,.72)}
+.hart{position:absolute;inset-inline-end:14px;top:44px;display:flex;gap:4px;pointer-events:none}.hart svg{height:150px;width:auto}
+#focusOv,#exOv{background:var(--bg)}#exOv{z-index:48}#exOv.show{display:block;overflow-y:auto}
+#exOv.show .fbox{animation:sheetUp .3s var(--ease)}#zoomOv{z-index:70}#restOv{z-index:55}
+.fbox{padding-inline:20px}
+.fhead span.ftime{font-size:17px;font-weight:600;color:var(--ink)}
+.fend{min-width:44px;min-height:44px;border:0;background:none;color:var(--acc-ink);font:600 16px var(--f-ui);padding:0}
+.fseg{gap:5px;margin:2px 0 14px}.fseg button{flex:1;border:0;background:none;padding:12px 0;min-height:28px}.fseg i{display:block;height:5px;border-radius:3px}.fseg i.done{background:var(--acc)}.fseg i.cur{background:var(--ink)}
+.ftop{display:flex;justify-content:space-between;align-items:center;gap:14px}.ftop .mth{width:72px;height:72px;border-radius:20px;background:var(--s1)}
+.fname{font-size:32px;font-weight:800;line-height:1.15;margin:2px 0 4px}.fmeta{font-size:15px;margin:0}
+.fquick{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}.fquick .mvbtn{padding:0 14px}#focusBox .mvbtn{background:var(--s1)}
+.pad{background:var(--s1);border-radius:28px;padding:18px 16px 16px;text-align:center}
+.padr{display:flex}.pc{flex:1}.pc+.pc{border-inline-start:1px solid var(--line)}
+.pc small{display:block;font-size:14px;color:var(--mut)}.pc b{display:block;font-size:64px;font-weight:700;line-height:1.1;letter-spacing:-.02em}
+.pc div{display:flex;justify-content:center;gap:12px;margin-top:8px}.pc .ib{width:52px;height:52px;background:var(--s2);font-size:26px}
+.logb{margin-top:18px;min-height:60px;font-size:19px;font-weight:700}
+.beat{margin-top:12px;font-size:15px;color:var(--mut)}.beat b{color:var(--ink);font-size:16px}
+.pad.ok>b{font-size:20px}.bigok{width:64px;height:64px;margin:4px auto 10px;border-radius:50%;background:var(--acc);color:#0A0A0B;font-size:30px;font-weight:700;display:grid;place-items:center;animation:okPop .45s var(--ease)}
+@keyframes okPop{0%{transform:scale(.3);opacity:0}60%{transform:scale(1.14)}}
+.pad .rate-q{margin:12px 0 8px}
+.stbl{margin-top:16px;background:var(--s1);border-radius:var(--r3);overflow:hidden}
+.sr{display:grid;grid-template-columns:1.1fr 1.5fr 1fr 1fr 34px;align-items:center;width:100%;min-height:50px;padding:0 14px;border:0;border-top:1px solid var(--line);background:none;color:var(--dim);text-align:center;font-size:17px}
+.sr.sh{min-height:36px;border:0;font-size:13px;color:var(--mut)}.sr.wu{min-height:40px;font-size:14px}.sr .num{display:block;font-weight:600}.sr .pv{font-weight:500;color:var(--mut);font-size:15px}
+.sr.cur{color:var(--ink);background:var(--s2)}.sr.on{color:var(--ink);background:color-mix(in srgb,var(--acc) 13%,transparent)}
+.sr .ck{width:26px;height:26px;border-radius:50%;display:grid;place-items:center;background:var(--s2);font-size:14px;font-weight:700;justify-self:end}.sr.cur .ck{background:var(--s3)}.sr.on .ck{background:var(--acc);color:#0A0A0B}
+.sr.pop .ck{animation:okPop .4s var(--ease)}.sr.pop{animation:rowIn .5s}@keyframes rowIn{0%{background:var(--acc)}}
+.setl{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:4px 10px}
+.hchips{display:flex;gap:8px;overflow-x:auto;margin:0 -20px;padding:0 20px 4px;scrollbar-width:none}.hchips::-webkit-scrollbar{display:none}.hchips .chip{flex:none;background:var(--s1)}.hchips .chip.on{background:var(--acc)}
+.chev{color:var(--dim);font-size:22px}[dir="ltr"] .chev{transform:scaleX(-1)}.prow[data-act]{cursor:pointer}
+/* ---------- ملخص النهاية ---------- */
+#celebOv{background:var(--bg);overflow-y:auto}#celebOv .full{margin:0 auto;padding:calc(28px + env(safe-area-inset-top,0px)) 20px calc(24px + env(safe-area-inset-bottom,0px))}
+.celebrate{background:none;padding:0;text-align:start}.cmsg{color:var(--acc-ink);font-size:18px;font-weight:700}.celebrate h1,[lang="en"] .celebrate h1{font-size:44px;font-weight:800;line-height:1.1;margin:2px 0 18px}
+.cst{display:flex;gap:8px;margin-bottom:16px}.cst div{flex:1;display:flex;flex-direction:column;align-items:flex-start}.cst b{display:block;font-size:40px;font-weight:800;line-height:1.1}.cst span{font-size:14px;color:var(--mut)}
+.cart{display:flex;justify-content:center;gap:30px;background:var(--s1);border-radius:var(--r3);padding:18px;margin-bottom:12px}.cart svg{height:190px;width:auto}
+.celebrate .pr{display:block;text-align:center;font-size:16px;padding:12px 16px;margin:0 0 10px}.celebrate .cl{text-align:start}.cl .kv b{color:var(--acc-ink)}.cnote{font-size:15px;margin:4px 2px 8px}
+#celebOv.show .celebrate>*{animation:sheetUp .5s var(--ease) both}#celebOv.show .celebrate>*:nth-child(2){animation-delay:.06s}#celebOv.show .celebrate>*:nth-child(3){animation-delay:.12s}#celebOv.show .celebrate>*:nth-child(n+4){animation-delay:.2s}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-delay:0s!important}}
 </style>
 </head>
 <body>
@@ -572,6 +616,8 @@ body.has-bar .wrap{padding-bottom:calc(200px + env(safe-area-inset-bottom,0px))}
 <div class="wrap" id="app"></div>
 <div id="sbarHost"></div>
 <div class="ov" id="focusOv"><div class="fbox" id="focusBox"></div></div>
+<div class="ov" id="exOv"><div class="fbox" id="exBox"></div></div>
+<div style="position:absolute;width:0;height:0;overflow:hidden;opacity:0" aria-hidden="true"><label id="hapL"><input type="checkbox" switch tabindex="-1"></label></div>
 
 <div class="tabs" id="tabs" hidden>
   <nav>
@@ -849,11 +895,11 @@ function mmss(s){s=Math.max(0,Math.ceil(s));return Math.floor(s/60)+':'+String(s
 function plural(n,one,many){return n===1?one:many}
 
 /* ============ الأوزان ============ */
-function rnd(id,w){const u=EX[id].u;
+function rnd(id,w){const u=EX[id].u;const ci=S&&S.inc&&S.inc[id];if(ci)return Math.max(u==='bar'?20:ci,u==='bar'?20+Math.round((w-20)/ci)*ci:Math.round(w/ci)*ci);
   if(u==='bar')return Math.max(20,Math.round(w/2.5)*2.5);
   if(u==='db')return Math.max(2,Math.round(w/2)*2);
   return Math.max(5,Math.round(w/2.5)*2.5)}
-function incOf(id){const e=EX[id];if(e.u==='db')return 2;return e.lo?5:2.5}
+function incOf(id){const e=EX[id];if(S&&S.inc&&S.inc[id])return S.inc[id];if(e.u==='db')return 2;return e.lo?5:2.5}
 function initW(id){const e=EX[id];const lv=LV[S.p.level];
   const gf={strength:1.05,muscle:1,fatloss:.9,fitness:.85}[S.p.goal];
   const sf=S.p.sex==='f'?(e.lo?.75:.6):1;
@@ -1360,7 +1406,7 @@ function sessionView(sess,tk){
   if(sess.kind==='iron'){
     const mus=[...new Set(sess.items.map(it=>EX[it.id].m.split(' و')[0]))];
     const mins=Math.round(sess.items.reduce((s,i)=>s+i.sets*(i.rest+45),0)/60)+8;
-    h+=`<div class="hero"><div class="hero-top"><span class="badge"><svg><use href="#i-iron"/></svg>${sess.carryOnly?T('تكملة','Carry-over'):'يوم أوزان'}</span><small>${sess.dl?'أسبوع استشفاء':'الأسبوع '+sess.w}</small></div>
+    const wg=[...new Set(sess.items.map(x=>EXG[x.id]).filter(Boolean))];h+=`<div class="hero ${started?'':'bold'}">${started?'':`<div class="hart">${multiArt(wg,'rgba(0,0,0,.13)','#0A0A0B')}</div>`}<div class="hero-top"><span class="badge"><svg><use href="#i-iron"/></svg>${sess.carryOnly?T('تكملة','Carry-over'):'يوم أوزان'}</span><small>${sess.dl?'أسبوع استشفاء':'الأسبوع '+sess.w}</small></div>
       <h2>${esc(sess.title)}</h2><p class="mline">${mus.join(' · ')}</p>
       <div class="hstats"><div><b class="num">${sess.items.length}</b><span>تمارين</span></div><div><b class="num">${total}</b><span>مجموعة</span></div><div><b class="num">${mins}</b><span>دقيقة</span></div></div>
       ${tipHTML(sess)}
@@ -1387,13 +1433,13 @@ function sessionView(sess,tk){
     h+=`<div class="xlist">`;
     sess.items.forEach((it,i)=>{
       const done=a?a.done[i]:Array(it.sets).fill(false);const all=done.every(Boolean);const any=done.some(Boolean);
-      const e=EX[it.id];const alts=SLOTS[it.slot][eqKey()];const open=i===xo;const cue=CUE.has(i);const cnt=done.filter(Boolean).length;
+      const e=EX[it.id];const alts=SLOTS[it.slot][eqKey()];const open=i===xo&&!(a&&a.t0);const cue=CUE.has(i);const cnt=done.filter(Boolean).length;
       h+=`<div class="xi ${all?'complete':''} ${open?'open':''}"><button class="xh" data-act="xopen" data-i="${i}" aria-expanded="${open}">
         ${all?'<span class="mth ok">✓</span>':thumb(it.id)}
         <span class="xt"><b>${e.n}</b><small>${it.carry?`<span class="ctag">${T('تكملة','Carry-over')}</span>`:''}<span class="num">${it.sets}×${it.reps}</span>${it.w>0?' · <span class="num">'+fmt(it.w)+'</span> كجم':''}${it.unit==='ثانية'?' ثانية':''}</small></span>
         <span class="xs">${cnt}/${it.sets}</span></button>`;
       if(open){
-        h+=`<div class="xb">${moveBtn(it.id)}
+        h+=`<div class="xb"><div class="fquick">${moveBtn(it.id)}<button class="mvbtn" data-act="exinfo" data-k="${it.id}">${T('سجل التمرين','History')}</button></div>
           <div class="xm"><span>${eqLabel(it.id)} · راحة <span class="num">${mmss(it.rest)}</span></span><button class="link" data-act="cue" data-i="${i}" aria-expanded="${cue}">${cue?'أخفِ':'طريقة الأداء'}</button></div>`;
         if(cue)h+=`<div class="cue">${e.c}</div>`;
         if(it.w>0){h+=`<div class="wrow"><button class="ib" data-act="wminus" data-i="${i}" aria-label="أنقص الوزن">−</button>
@@ -1403,15 +1449,8 @@ function sessionView(sess,tk){
           if(lt){const dd=it.w-lt.w;h+=`<p class="last">آخر مرة <b class="num">${fmt(lt.w)}</b> كجم${dd>0?'، اليوم أثقل بـ <b class="num">'+fmt(dd)+'</b> كجم':dd<0?'، اليوم أخف لأسبوع الاستشفاء أو المعايرة':'، نفس الوزن'}</p>`}
           const wu=i===sess.items.findIndex(x=>x.t==='main')?warmup(it):null;
           if(wu&&!any)h+=`<div class="warm"><b>مجموعات إحماء قبلها</b> (الوزن × التكرارات)<div class="wl">${wu.map(([v,r])=>`<span class="num">${fmt(v)}×${r}</span>`).join('')}</div></div>`}
-        h+=`<div class="sets">`;
-        for(let j=0;j<it.sets;j++)h+=`<button class="set ${done[j]?'on':''}" data-act="set" data-i="${i}" data-j="${j}" aria-pressed="${done[j]}" aria-label="المجموعة ${j+1}">${done[j]?'✓':j+1}</button>`;
-        h+=`</div>`;
-        if(all&&it.w>0){const r=a.rate[i];
-          h+=`<div class="ex-f"><p class="rate-q">كم تكرار كان باقي عندك بعد آخر مجموعة؟</p><div class="rate">
-            <button class="${r==='light'?'on':''}" data-act="rate" data-i="${i}" data-v="light">3 أو أكثر</button>
-            <button class="${r==='ok'?'on':''}" data-act="rate" data-i="${i}" data-v="ok">1 إلى 2</button>
-            <button class="${r==='hard'?'on':''}" data-act="rate" data-i="${i}" data-v="hard">ولا تكرار</button></div></div>`}
-        else if(!any&&alts.length>1)h+=`<div class="ex-f"><button class="link" data-act="swap" data-i="${i}">الجهاز مشغول؟ بدّل التمرين</button></div>`;
+        h+=`<button class="btn iron" data-act="focusat" data-i="${i}">${T('ابدأ بهالتمرين','Start with this one')}</button>`;
+        if(!any&&alts.length>1)h+=`<div class="ex-f"><button class="link" data-act="swap" data-i="${i}">الجهاز مشغول؟ بدّل التمرين</button></div>`;
         h+=`</div>`}
       h+=`</div>`});
     h+=`</div>`}
@@ -1428,6 +1467,7 @@ function awayCard(){const tk=dkey(new Date());const up=(S.away||[]).filter(k=>k>
     <p class="hint" style="margin:0 0 8px">${T('كم يوم ما تقدر تتمرن؟','How many days can you not train?')}</p>
     <div class="chips">${[1,2,3,5,7].map(n=>`<button class="chip" data-act="away" data-n="${n}" data-s="${AWAYSTART}">${lab(n)}</button>`).join('')}</div>
     ${up.length?`<p class="hint" style="margin-top:12px">${T('أيام الغياب (اضغط لإلغاء اليوم):','Away days (tap one to cancel it):')}</p><div class="awayrow">${up.map(k=>`<button class="chip ax" data-act="awayoff" data-k="${k}" aria-label="${T('ألغِ هذا اليوم','Cancel this day')}">${dstr(fromKey(k),{day:'numeric',month:'long'})} ×</button>`).join('')}</div>`:''}</div>`}
+const libBtn=()=>S.p.eq==='walk'?'':`<button class="rowbtn" data-act="lib"><span class="rt"><b>${T('مكتبة التمارين','Exercise library')}</b><small>${T('ابحث، وشوف الأداء وسجلك في كل تمرين','Search, see form and your history')}</small></span><span class="chev">‹</span></button>`;
 function renderWeek(){
   const w=weekOf(new Date());const ws=weekStart(new Date());const st=weekState(w);const tk=dkey(new Date());
   const b=Math.floor((w-1)/4);const nextSwap=(b+1)*4+1-w;let nextDl=w+1;while(!isDeload(nextDl))nextDl++;
@@ -1448,7 +1488,7 @@ function renderWeek(){
       if(s2.kind==='iron'&&s2.fin)h+=`<div class="kv"><span>ختام كارديو${s2.fin.opt?'، اختياري':''}</span><b>${minsTxt(s2.fin.min)}</b></div>`;
       h+='</div>'}
     h+='</div>'}
-  h+=`<div style="height:6px"></div>`+awayCard();
+  h+=`<div style="height:6px"></div>`+libBtn()+awayCard();
   h+=`<div class="card"><h3>خطة الدورة</h3>
     <div class="kv"><span>زيادة الأوزان</span><b>كل أحد حسب أدائك</b></div>
     <div class="kv"><span>تبديل التمارين</span><b>بعد ${nextSwap} ${plural(nextSwap,'أسبوع','أسابيع')}</b></div>
@@ -1547,7 +1587,7 @@ function renderProgress(){
   const R=S.res[cw]||{};
   ids.forEach(id=>{const d=S.w[id]-(S.w0[id]??S.w[id]);const r=R[id];
     const nxt=isDeload(cw)?'':(r==='fail'||r==='hard')?'<small class="muted">نثبّت الوزن الأسبوع الجاي</small>':r?'<small class="up">يزيد الأسبوع الجاي</small>':'';
-    P[sec]+=`<div class="prow"><div class="pn">${EX[id].n}${nxt}</div>${spark(S.h[id])}
+    P[sec]+=`<div class="prow" data-act="exinfo" data-k="${id}" role="button" tabindex="0"><div class="pn">${EX[id].n}${nxt}</div>${spark(S.h[id])}
       <div class="pw"><b class="num">${fmt(S.w[id])}</b> كجم<small class="${d>0?'up':d<0?'down':'muted'} num">${d>0?'+':''}${fmt(d)}</small></div></div>`});
   P[sec]+=`</div>`;}
   const walk=S.p.eq==='walk';const sub=c=>c.replace('<div class="card">','<div class="subsec">');const into=(card,extra)=>card.replace(/<\/div>\s*$/,extra+'</div>');
@@ -1676,6 +1716,20 @@ function finish(){
   if(sess.kind==='cardio'&&!a.cdone){uiDialog(S.p.eq==='walk'?T('ما شغّلت مؤقت المشي. تسجله كمكتمل؟','You did not run the walking timer. Log it as done?'):T('ما شغّلت مؤقت الكارديو. تسجله كمكتمل؟','You did not run the cardio timer. Log it as done?'),{confirm:1,yes:T('سجّله','Log it'),onYes:step2});return}
   if(sess.kind==='iron'&&doneN<total){uiDialog(T('باقي مجموعات ما علّمتها. تنهي التمرين؟','Some sets are not marked. Finish the workout?'),{confirm:1,alt:T('علّم الباقي وأنهِ','Mark the rest and finish'),onAlt:()=>{markAll();go()},yes:T('أنهِ وانقل الباقي لتمرين جاي','Finish and carry the rest over'),onYes:go,no:T('كمّل','Keep going')});return}
   step2()}
+let SHR=null;
+function multiArt(gs,c0,c1){muscleArt(gs[0]||'chest');const one=(sd,vb)=>`<svg viewBox="${vb}" aria-hidden="true"><use href="#mb${sd}" fill="${c0||'var(--body)'}"/>${gs.map(g=>`<use href="#m${sd}-${g}" fill="${c1||'var(--mus)'}"/>`).join('')}</svg>`;return one('A','-20 -20 1040 1995')+one('P','-20 -20 1040 2240')}
+// بطاقة المشاركة: صورة 1080×1350
+async function shareWk(){if(!SHR)return;const c=document.createElement('canvas');c.width=1080;c.height=1350;const x=c.getContext('2d');const R=LANG!=='en';
+  x.fillStyle='#0A0A0B';x.fillRect(0,0,1080,1350);x.fillStyle='#C6F135';x.fillRect(0,0,1080,16);x.direction=R?'rtl':'ltr';x.textAlign=R?'right':'left';const X=R?1000:80;const F='-apple-system,"SF Arabic",Tajawal,sans-serif';
+  x.font='600 38px '+F;x.fillText(R?'مدرّبي':'Madrabi',X,110);x.fillStyle='#FFF';let fs=104;do{x.font='800 '+fs+'px '+F;fs-=4}while(x.measureText(SHR.t).width>920&&fs>44);x.fillText(SHR.t,X,240);
+  const fig=(sd,px,H,hgt)=>{const k=440/hgt;x.save();x.translate(px,300);x.scale(k,k);BODYP[sd].forEach(([g,ps])=>{x.fillStyle=SHR.g.includes(g)?'#C6F135':'#38383C';ps.forEach(d=>x.fill(new Path2D(d)))});x.restore()};
+  if(SHR.g.length){fig('A',R?90:600,0,1955);fig('P',R?310:820,0,2200)}
+  SHR.st.forEach(([v,l],k)=>{const y=400+k*145;x.fillStyle='#FFF';x.font='800 92px '+F;x.fillText(String(v),X,y);x.fillStyle='#A1A1A8';x.font='500 34px '+F;x.fillText(l,X,y+44)});
+  x.textAlign=R?'right':'left';const L=SHR.l.slice(0,6);L.forEach((q,k)=>{const y=860+k*68;x.fillStyle='#FFF';x.font='600 36px '+F;x.fillText(q.n,X,y);x.textAlign=R?'left':'right';x.direction='ltr';x.fillStyle='#C6F135';x.font='700 36px '+F;x.fillText(q.b,R?80:1000,y);x.textAlign=R?'right':'left';x.direction=R?'rtl':'ltr'});
+  if(SHR.pr[0]){x.fillStyle='#C6F135';x.beginPath();x.roundRect(80,1250,920,68,34);x.fill();x.fillStyle='#0A0A0B';x.font='700 32px '+F;x.textAlign='center';x.fillText((R?'رقم قياسي: ':'New record: ')+SHR.pr[0],540,1295)}
+  c.toBlob(async b=>{const f=new File([b],'madrabi.png',{type:'image/png'});
+    try{if(navigator.canShare&&navigator.canShare({files:[f]})){await navigator.share({files:[f]});return}}catch(e){if(e&&e.name==='AbortError')return}
+    const u=URL.createObjectURL(b);const l=document.createElement('a');l.href=u;l.download='madrabi.png';l.click();setTimeout(()=>URL.revokeObjectURL(u),2000)},'image/png')}
 function commitFinish(fv){
   document.getElementById('feelOv').classList.remove('show');
   const rpe={easy:3,mod:5,hard:7,vhard:9}[fv]||6;const feel=fv==='mod'?'hard':fv;
@@ -1683,18 +1737,20 @@ function commitFinish(fv){
   const rec=!!ACT_OVR;const a=ACT_OVR||ensureAct();const sess=a.sess;const tk=a.date;const w=a.w;
   const doneN=a.done.flat().filter(Boolean).length;
   S.res[w]=S.res[w]||{};S.pr=S.pr||{};let vol=0;const prs=[];
-  sess.items.forEach((it,i)=>{const d=a.done[i];const n=d.filter(Boolean).length;if(!it.w)return;
+  S.sl=S.sl||{};sess.items.forEach((it,i)=>{const d=a.done[i];const n=d.filter(Boolean).length;
+    const SS=d.map((x,j)=>x?setOf(a,i,j):null).filter(Boolean);if(n){const L=S.sl[it.id]=(S.sl[it.id]||[]).filter(x=>x.d!==tk);L.push({d:tk,s:SS.map(x=>[x.w,x.r])});if(L.length>40)L.shift()}
+    if(!it.w)return;const mnR=Math.min(...SS.map(x=>x.r));
     const skip=n*2<it.sets;   // ما انسوّى تقريبًا: ينتقل كتكملة ولا يُحسب فشل
-    const all=n===it.sets;let st=all?(a.rate[i]||'ok'):'fail';
-    if(all&&feel==='easy'&&st==='ok')st='light';
-    if(all&&feel==='vhard'&&(st==='ok'||st==='light'))st='hard';
+    const all=n===it.sets;let st=!all||mnR<loR(it)?'fail':mnR<hiR(it)?'hard':mnR>=hiR(it)+3?'light':(a.rate[i]||'ok');   // وصل أعلى المدى: يزيد الوزن، داخل المدى: يثبت، تحته: ينقص
+    if(st!=='fail'&&mnR>=hiR(it)&&feel==='easy'&&st==='ok')st='light';
+    if(feel==='vhard'&&(st==='ok'||st==='light'))st='hard';
     if(!sess.dl&&!skip){const prev=S.res[w][it.id];S.res[w][it.id]=prev&&RANK[prev]>RANK[st]?prev:st}
-    const reps=parseInt(it.reps)||0;vol+=n*reps*it.w*(EX[it.id].u==='db'?2:1);
-    if(all){if(S.pr[it.id]!=null&&it.w>S.pr[it.id]){prs.push(EX[it.id].n+' '+fmt(it.w)+' كجم');S.prc=(S.prc||0)+1}
+    vol+=SS.reduce((q,x)=>q+x.w*x.r,0)*(EX[it.id].u==='db'?2:1);
+    if(all&&mnR>=loR(it)){if(S.pr[it.id]!=null&&it.w>S.pr[it.id]){prs.push(EX[it.id].n+' '+fmt(it.w)+' كجم');S.prc=(S.prc||0)+1}
       if(S.pr[it.id]==null||it.w>S.pr[it.id])S.pr[it.id]=it.w}
     if(n){S.h[it.id]=S.h[it.id]||[];const hh=S.h[it.id];if(hh.length&&hh[hh.length-1].d===tk)hh.pop();hh.push({d:tk,w:it.w});if(hh.length>40)hh.shift()}
     if(w===1&&!sess.dl&&!skip){const inc=incOf(it.id);
-      if(!all)S.w[it.id]=rnd(it.id,S.w[it.id]*.9);
+      if(st==='fail')S.w[it.id]=rnd(it.id,S.w[it.id]*.9);
       else if(st==='light')S.w[it.id]=rnd(it.id,S.w[it.id]+2*inc);
       else if(st==='hard')S.w[it.id]=rnd(it.id,S.w[it.id]-inc)}});
   let note='';let carried=0;
@@ -1722,14 +1778,18 @@ function commitFinish(fv){
   const st=streak();S.best=Math.max(S.best||0,st);save();
   const V1=achVals();const newA=ACHL().filter(a=>achLevel(a,V1[a.k])>achLevel(a,V0[a.k])).map(a=>{const l=achLevel(a,V1[a.k]);return{l,lab:a.lv[l-1],name:L2(a.nm[l-1]),cat:L2(a.t),next:l<a.lv.length?a.lv[l]:null,u:L2(a.u)}});
   const msgs=['أحسنت!','وحش!','كفو والله!','يا بطل!','ما شاء الله عليك!'];
-  document.getElementById('celebBox').innerHTML=tr`<svg class="cflame" aria-hidden="true"><use href="#flame"/></svg><h1>${msgs[st%msgs.length]}</h1>
-    <p style="font-size:1.25rem;line-height:1.6">سلسلتك صارت <b class="num" style="color:var(--flame)">${st}</b> ${plural(st,'يوم','يوم متتالي')}</p>
+  const worked=[...new Set(sess.items.filter((x,k)=>a.done[k].some(Boolean)).map(x=>EXG[x.id]).filter(Boolean))];
+  const lines=sess.kind==='iron'?sess.items.map((x,k)=>{const q=a.done[k].map((d,j)=>d?setOf(a,k,j):null).filter(Boolean);if(!q.length)return null;const b=q.reduce((m,y)=>y.w*100+y.r>m.w*100+m.r?y:m);return{n:tr(EX[x.id].n),c:q.length,b:setTxt(b.w,b.r,x.unit)}}).filter(Boolean):[];
+  SHR={t:tr(sess.title),g:worked,l:lines,st:sess.kind==='cardio'?[[sess.min,T('دقيقة','min')],[st,T('يوم سلسلة','day streak')]]:[[dur,T('دقيقة','min')],[Math.round(vol).toLocaleString('en-US'),T('كجم','kg')],[doneN,T('مجموعة','sets')]],pr:prs.map(tr)};
+  document.getElementById('celebBox').innerHTML=tr(`<p class="cmsg">${msgs[st%msgs.length]}</p><h1>${esc(sess.title)}</h1>
+    <div class="cst">${SHR.st.map(([v,l])=>`<div><b class="num">${v}</b><span>${l}</span></div>`).join('')}</div>
+    ${worked.length?`<div class="cart">${multiArt(worked)}</div>`:''}
     ${prs.slice(0,3).map(x=>`<p class="pr">${T('رقم قياسي جديد','New record')}: ${esc(x)}</p>`).join('')}
     ${(()=>{const n=Object.keys(S.logs).length;let o='';if(!rec&&WMS.includes(n)&&n>1)o+=`<p class="pr">${T('وصلت '+n+' تمرين!','You reached '+n+' workouts!')}</p>`;
       if(!rec&&weekDone()===S.p.days.length){const k=wkStreak();o+=`<p class="pr">${T('كمّلت أسبوعك!','Week complete!')}${k>1?' '+T(k+' أسابيع ورا بعض',k+' weeks in a row'):''}</p>`}return o})()}
-    <div class="hstats" style="margin-top:16px"><div><b class="num">${fmt(Math.round(vol))}</b><span>كجم</span></div><div><b class="num">${doneN}</b><span>مجموعة</span></div><div><b class="num">${sess.kind==='cardio'?sess.min:weekDone()}</b><span>${sess.kind==='cardio'?'دقيقة':T('تمرين هالأسبوع',weekDone()===1?'workout this week':'workouts this week')}</span></div></div>
-    <p class="muted" style="margin-top:14px;line-height:1.7">${note}</p>
-    <button class="btn light" data-act="closeCeleb" style="margin-top:16px">تمام</button>`;
+    ${lines.length?`<div class="card cl">${lines.map(x=>`<div class="kv"><span>${x.n}</span><b>${x.c} ${x.c===1?T('مجموعة','set'):x.c<11&&x.c>2?T('مجموعات','sets'):T('مجموعة','sets')} · <span class="num">${x.b}</span></b></div>`).join('')}</div>`:''}
+    <p class="muted cnote">${note}</p>
+    <div class="cbt"><button class="btn iron" data-act="sharewk">${T('شارك تمرينك','Share workout')}</button><button class="btn ghost" data-act="closeCeleb">${T('تم','Done')}</button></div>`);
   OVAT=Date.now();document.getElementById('celebOv').classList.add('show');beep(880,.15,3);render()}
 
 /* ============ إبقاء الشاشة شغالة ============ */
@@ -1740,42 +1800,77 @@ async function keepAwake(on){try{
 setInterval(()=>{const el=document.getElementById('elT');if(el&&S&&S.act&&S.act.t0)el.textContent=mmss((Date.now()-S.act.t0)/1000)},1000);
 
 /* ============ وضع التركيز ============ */
-let FOC=null;let ANIM=true;
+let FOC=null;let ANIM=true;let JUST=null;
 function firstOpen(a){const k=a.done.findIndex(d=>!d.every(Boolean));return k<0?a.done.length-1:k}
+const loR=it=>parseInt(it.reps)||0;
+const hiR=it=>{const m=String(it.reps).split('-');return parseInt(m[1]||m[0])||0};
+const setOf=(a,i,j)=>{const it=a.sess.items[i];return(a.log&&a.log[i]&&a.log[i][j])||{w:it.w,r:hiR(it)}};
+const draftR=(a,i)=>a.rp&&a.rp[i]!=null?a.rp[i]:hiR(a.sess.items[i]);
+const lastS=(id,tk)=>{const L=((S.sl||{})[id]||[]).filter(x=>x.d!==tk);return L[L.length-1]||null};
+const setTxt=(w,r,u)=>w>0?`${fmt(w)}×${r}`:`${r}${u==='ثانية'?T('ث','s'):''}`;
+function hap(n){try{if(navigator.vibrate)navigator.vibrate(n||12);else{const l=document.getElementById('hapL');if(l)l.click()}}catch(e){}}
 function renderFocus(){
   const a=S.act;if(!a)return'';const sess=a.sess;const n=sess.items.length;const i=Math.min(FOC,n-1);const it=sess.items[i];const e=EX[it.id];
-  const done=a.done[i];const all=done.every(Boolean);const tk=a.date;
-  let h=`<div class="fhead"><button class="x" data-act="fclose" aria-label="إغلاق">×</button><span>${T('تمرين','Exercise')} <span class="num">${i+1}</span> ${T('من','of')} <span class="num">${n}</span></span>
-    <span class="num" id="elT2">${a.t0?mmss((Date.now()-a.t0)/1000):''}</span></div>
-    <div class="fseg">${sess.items.map((x,k)=>`<i class="${a.done[k].every(Boolean)?'done':k===i?'cur':''}"></i>`).join('')}</div>
-    <div class="fart">${EXG[it.id]?muscleArt(EXG[it.id],1):eqSVG(it.id)}${moveBtn(it.id)}</div>${EX[it.id].u==='bar'&&it.w>20?`<p class="per" style="color:var(--muted);margin-top:8px">${platesText(it.w)}</p>`:''}
-    <h2 class="fname">${e.n}</h2>
-    <p class="fmeta"><span class="num">${it.sets}</span> مجموعات، <span class="num">${it.reps}</span> ${it.unit}، راحة <span class="num">${mmss(it.rest)}</span></p>`;
-  if(it.w>0){h+=`<div class="fw"><button class="ib" data-act="wminus" data-i="${i}" aria-label="أنقص الوزن">−</button>
-      <div class="wv"><b class="num">${fmt(it.w)}</b><small>${unitLbl(it.id)}</small></div>
-      <button class="ib" data-act="wplus" data-i="${i}" aria-label="زد الوزن">+</button></div>`;
-    const hh=(S.h[it.id]||[]).filter(x=>x.d!==tk);const lt=hh[hh.length-1];
-    if(lt)h+=`<p class="last" style="text-align:center">آخر مرة <b class="num">${fmt(lt.w)}</b> كجم</p>`;
-    const wu=i===sess.items.findIndex(x=>x.t==='main')?warmup(it):null;
-    if(wu&&!done.some(Boolean))h+=`<div class="warm" style="text-align:center"><b>مجموعات إحماء قبلها</b><div class="wl" style="justify-content:center">${wu.map(([v,r])=>`<span class="num">${fmt(v)}×${r}</span>`).join('')}</div></div>`}
-  h+=`<div class="fsets">${done.map((d,j)=>`<button class="set ${d?'on':''}" data-act="set" data-i="${i}" data-j="${j}" aria-pressed="${d}" aria-label="المجموعة ${j+1}">${d?'✓':j+1}</button>`).join('')}</div>`;
-  if(all&&it.w>0){const r=a.rate[i];
-    h+=`<div class="ex-f" style="margin-top:16px"><p class="rate-q">كم تكرار كان باقي عندك بعد آخر مجموعة؟</p><div class="rate">
-      <button class="${r==='light'?'on':''}" data-act="rate" data-i="${i}" data-v="light">3 أو أكثر</button>
-      <button class="${r==='ok'?'on':''}" data-act="rate" data-i="${i}" data-v="ok">1 إلى 2</button>
-      <button class="${r==='hard'?'on':''}" data-act="rate" data-i="${i}" data-v="hard">ولا تكرار</button></div></div>`}
-  h+=`<p class="cue" style="margin-top:16px">${e.c}</p>`;
-  const last=i===n-1;
-  h+=`<div class="fnav">${i>0?'<button class="btn ghost" data-act="fprev">السابق</button>':''}
-    ${last?'<button class="btn iron" data-act="ffinish">أنهِ التمرين</button>':`<button class="btn ${all?'iron':'ghost'}" data-act="fnext">${all?'التمرين التالي':'تخطَّ للتالي'}</button>`}</div>`;
+  const done=a.done[i];const all=done.every(Boolean);const j0=done.findIndex(d=>!d);const tk=a.date;const sec=it.unit==='ثانية';const last=i===n-1;
+  const ls=lastS(it.id,tk);const hh=(S.h[it.id]||[]).filter(x=>x.d!==tk);const lw=hh[hh.length-1];
+  let h=`<div class="fhead"><button class="x" data-act="fclose" aria-label="إغلاق">×</button><span class="num ftime" id="elT2">${a.t0?mmss((Date.now()-a.t0)/1000):''}</span><button class="fend" data-act="ffinish">${T('إنهاء','Finish')}</button></div>
+    <div class="fseg">${sess.items.map((x,k)=>`<button data-act="fgo" data-i="${k}" aria-label="${EX[x.id].n}"><i class="${a.done[k].every(Boolean)?'done':k===i?'cur':''}"></i></button>`).join('')}</div>
+    <div class="ftop"><div><p class="fmeta">${T('تمرين','Exercise')} ${i+1} ${T('من','of')} ${n}</p><h2 class="fname">${e.n}</h2><p class="fmeta">${it.sets} × ${it.reps} ${it.unit} · ${T('راحة','rest')} ${mmss(it.rest)}</p></div>${EXG[it.id]?thumb(it.id):''}</div>
+    <div class="fquick">${moveBtn(it.id)}<button class="mvbtn" data-act="exinfo" data-k="${it.id}">${T('سجل التمرين','History')}</button>${!done.some(Boolean)&&SLOTS[it.slot]&&SLOTS[it.slot][eqKey()].length>1?`<button class="mvbtn" data-act="swap" data-i="${i}">${T('بدّل','Swap')}</button>`:''}</div>`;
+  if(!all){const r=draftR(a,i);const tgt=ls&&ls.s[j0]?ls.s[j0]:null;
+    h+=`<div class="pad"><div class="padr">
+      ${it.w>0?`<div class="pc"><small>${unitLbl(it.id)}</small><b class="num">${fmt(it.w)}</b><div><button class="ib" data-act="wminus" data-i="${i}" aria-label="أنقص الوزن">−</button><button class="ib" data-act="wplus" data-i="${i}" aria-label="زد الوزن">+</button></div></div>`:''}
+      <div class="pc"><small>${sec?T('ثانية','seconds'):T('تكرار','reps')}</small><b class="num">${r}</b><div><button class="ib" data-act="rminus" data-i="${i}" aria-label="${T('أنقص التكرارات','Fewer reps')}">−</button><button class="ib" data-act="rplus" data-i="${i}" aria-label="${T('زد التكرارات','More reps')}">+</button></div></div></div>
+      <button class="btn iron logb" data-act="set" data-i="${i}" data-j="${j0}">${T('سجّل المجموعة '+(j0+1),'Log set '+(j0+1))}</button>
+      ${tgt?`<p class="beat">${T('المرة الماضية','Last time')} <b class="num">${setTxt(tgt[0],tgt[1],it.unit)}</b></p>`:lw&&it.w>0?`<p class="beat">${T('المرة الماضية','Last time')} <b class="num">${fmt(lw.w)}</b> كجم</p>`:''}</div>`}
+  else{h+=`<div class="pad ok"><div class="bigok">✓</div><b>${T('خلصت التمرين','Exercise done')}</b>`;
+    if(it.w>0&&done.every((_,j)=>setOf(a,i,j).r>=hiR(it))){const r=a.rate[i];h+=`<p class="rate-q">كم تكرار كان باقي عندك بعد آخر مجموعة؟</p><div class="rate">
+      <button class="${r==='light'?'on':''}" data-act="rate" data-i="${i}" data-v="light">3 أو أكثر</button><button class="${r==='ok'?'on':''}" data-act="rate" data-i="${i}" data-v="ok">1 إلى 2</button><button class="${r==='hard'?'on':''}" data-act="rate" data-i="${i}" data-v="hard">ولا تكرار</button></div>`}
+    h+=last?`<button class="btn iron" data-act="ffinish">أنهِ التمرين</button>`:`<button class="btn iron" data-act="fnext">${T('التالي','Next')}: ${EX[sess.items[i+1].id].n}</button>`;h+=`</div>`}
+  const wu=i===sess.items.findIndex(x=>x.t==='main')&&it.w>0&&!done.some(Boolean)?warmup(it):null;
+  h+=`<div class="stbl"><div class="sr sh"><span>${T('مجموعة','Set')}</span><span>${T('الماضي','Previous')}</span><span>${it.w>0?T('كجم','kg'):''}</span><span>${sec?T('ثانية','sec'):T('تكرار','reps')}</span><span></span></div>
+    ${wu?wu.map(([v,r])=>`<div class="sr wu"><span>${T('إحماء','Warm')}</span><span></span><span class="num">${fmt(v)}</span><span class="num">${r}</span><span></span></div>`).join(''):''}
+    ${done.map((d,j)=>{const x=d?setOf(a,i,j):{w:it.w,r:j===j0?draftR(a,i):hiR(it)};const p=ls&&ls.s[j];
+      return`<button class="sr ${d?'on':j===j0?'cur':''} ${JUST===i+'_'+j?'pop':''}" ${d?`data-act="set" data-i="${i}" data-j="${j}" aria-label="${T('عدّل المجموعة','Edit set')} ${j+1}"`:'tabindex="-1"'}><span class="num">${j+1}</span><span class="num pv">${p?setTxt(p[0],p[1],it.unit):'–'}</span><span class="num">${it.w>0?fmt(x.w):''}</span><span class="num">${x.r}</span><span class="ck">${d?'✓':''}</span></button>`}).join('')}</div>`;
+  if(e.u==='bar'&&it.w>20)h+=`<p class="last" style="text-align:center">${platesText(it.w)}</p>`;
+  h+=`<p class="cue">${e.c}</p>`;
+  if(!all&&!last)h+=`<button class="link" style="align-self:center;color:var(--mut)" data-act="fnext">تخطَّ للتالي</button>`;
   return h}
-function openFocus(){XO=undefined;const a=ensureAct();if(!a.t0)a.t0=Date.now();keepAwake(true);FOC=firstOpen(a);save();
+/* ---------- صفحة التمرين ---------- */
+const e1=(w,r)=>w*(1+Math.min(r,12)/30);
+function exInfo(id){const e=EX[id];const L=((S.sl||{})[id]||[]);const H=(S.h||{})[id]||[];const wt=e.u!=='time'&&e.u!=='bw';const iron=S.w&&S.w[id]!=null;
+  const pts=H.slice(-12);let ch='';
+  if(wt&&pts.length>1){const v=pts.map(x=>x.w),mn=Math.min(...v),mx=Math.max(...v),rg=mx-mn||1;const P=v.map((y,k)=>[10+k/(v.length-1)*300,88-(y-mn)/rg*64]);
+    ch=`<div class="card"><h3>${T('الوزن عبر الوقت','Weight over time')}</h3><svg dir="ltr" viewBox="0 0 320 112" width="100%" aria-hidden="true" style="direction:ltr"><path d="M${P.map(p=>p.join(' ')).join('L')}L310 100L10 100Z" fill="var(--acc)" opacity=".12"/><polyline points="${P.map(p=>p.join()).join(' ')}" fill="none" stroke="var(--acc-ink)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>${P.map((p,k)=>k===P.length-1?`<circle cx="${p[0]}" cy="${p[1]}" r="5" fill="var(--acc-ink)"/>`:'').join('')}
+      <text x="10" y="111" font-size="11" fill="var(--mut)">${fmt(v[0])}</text><text x="310" y="111" text-anchor="end" font-size="11" fill="var(--mut)">${fmt(v[v.length-1])}</text></svg></div>`}
+  let be=0;L.forEach(x=>x.s.forEach(([w,r])=>{if(w>0)be=Math.max(be,e1(w,r))}));
+  const inc=iron&&wt?incOf(id):0;const opts=e.u==='db'?[1,2,2.5,4]:[1.25,2.5,5,7,10];
+  return`<div class="fhead"><button class="x" data-act="exclose" aria-label="إغلاق">×</button><span></span><span style="width:44px"></span></div>
+    <div class="ftop"><div><p class="fmeta">${MG[EXG[id]]||''}</p><h2 class="fname">${e.n}</h2></div></div>
+    <div class="fart">${EXG[id]?muscleArt(EXG[id],1):''}${moveBtn(id)}</div>
+    ${wt?`<div class="stats" style="grid-template-columns:repeat(3,1fr);margin-top:14px"><div class="stat"><b class="num">${iron?fmt(S.w[id]):'–'}</b><span>${T('وزنك الآن','Current')}</span></div><div class="stat"><b class="num">${S.pr&&S.pr[id]?fmt(S.pr[id]):'–'}</b><span>${T('أعلى وزن','Best')}</span></div><div class="stat"><b class="num">${be?Math.round(be):'–'}</b><span>${T('أقصى تكرار واحد تقديري','Est. 1-rep max')}</span></div></div>`:''}
+    ${ch}<div class="card" style="margin-top:14px"><h3>${T('طريقة الأداء','How to do it')}</h3><p class="muted">${e.c}</p></div>
+    <div class="card"><h3>${T('آخر مراتك','Recent sessions')}</h3>${L.length?L.slice(-6).reverse().map(x=>`<div class="kv"><span>${dstr(fromKey(x.d),{day:'numeric',month:'long'})}</span><b class="setl">${x.s.map(([w,r])=>`<span class="num">${setTxt(w,r,e.u==='time'?'ثانية':'')}</span>`).join('')}</b></div>`).join(''):`<p class="muted">${T('من تمرينك الجاي تنحفظ هنا كل مجموعة بوزنها وتكراراتها.','From your next workout, every set is saved here with its weight and reps.')}</p>`}</div>
+    ${inc?`<div class="card"><h3>${T('أقل زيادة في هذا الجهاز','Smallest weight jump')}</h3><p class="muted" style="margin-bottom:10px">${T('اختر فرق الوزن بين كل صفيحة والثانية، عشان ما أقترح وزن مو موجود.','Pick the gap between plates so I never suggest a weight that is not there.')}</p><div class="chips">${opts.map(o=>`<button class="chip ${inc===o?'on':''}" data-act="exinc" data-k="${id}" data-v="${o}"><span class="num">${fmt(o)}</span></button>`).join('')}</div></div>`:''}`}
+/* ---------- مكتبة التمارين ---------- */
+let LIBQ='',LIBG='';
+const norm=x=>x.toLowerCase().replace(/[أإآ]/g,'ا').replace(/ة/g,'ه').replace(/ى/g,'ي').replace(/[\u064B-\u0652]/g,'');
+function libList(){const q=norm(LIBQ.trim());let o='';for(const g in MG){if(LIBG&&LIBG!==g)continue;const L=Object.keys(EX).filter(id=>EXG[id]===g&&(!q||norm(EX[id].n+' '+tr(EX[id].n)+' '+MG[g]).includes(q)));if(!L.length)continue;
+    o+=`<div class="sec-t">${MG[g]}</div><div class="xlist">${L.map(id=>`<div class="xi"><button class="xh" data-act="exinfo" data-k="${id}">${thumb(id)}<span class="xt"><b>${EX[id].n}</b><small>${S.pr&&S.pr[id]?T('أعلى وزن ','Best ')+`<span class="num">${fmt(S.pr[id])}</span> كجم`:EX[id].m}</small></span><span class="chev">‹</span></button></div>`).join('')}</div>`}
+  return o||`<p class="muted" style="text-align:center;padding:40px 0">${T('ما لقيت تمرين بهالاسم','No exercise found')}</p>`}
+function libPage(){return`<div class="fhead"><button class="x" data-act="exclose" aria-label="إغلاق">×</button><span></span><span style="width:44px"></span></div><h2 class="fname">${T('مكتبة التمارين','Exercise library')}</h2>
+  <input class="inp" id="libQ" type="search" placeholder="${T('ابحث عن تمرين أو عضلة','Search exercises or muscles')}" value="${esc(LIBQ)}" style="margin:14px 0 10px"><div class="hchips"><button class="chip ${LIBG?'':'on'}" data-act="libg" data-v="">${T('الكل','All')}</button>${Object.keys(MG).map(g=>`<button class="chip ${LIBG===g?'on':''}" data-act="libg" data-v="${g}">${MG[g]}</button>`).join('')}</div><div id="libL">${libList()}</div>`}
+let EXST=[];function exOpen(x){EXST.push(x);exDraw()}
+function exDraw(){const o=document.getElementById('exOv');const x=EXST[EXST.length-1];if(!x){o.classList.remove('show');if(FOC===null)document.body.style.overflow='';return}
+  document.getElementById('exBox').innerHTML=tr(x==='lib'?libPage():exInfo(x));o.classList.add('show');document.body.style.overflow='hidden';o.scrollTo(0,0)}
+document.addEventListener('input',e=>{if(e.target.id==='libQ'){LIBQ=e.target.value;document.getElementById('libL').innerHTML=tr(libList())}});
+function openFocus(k){XO=undefined;const a=ensureAct();if(!a.t0)a.t0=Date.now();keepAwake(true);FOC=k!=null?k:firstOpen(a);save();
   document.getElementById('focusOv').classList.add('show');document.body.style.overflow='hidden';render()}
 function closeFocus(){FOC=null;document.getElementById('focusOv').classList.remove('show');document.body.style.overflow='';render()}
 function sbarHTML(){const a=S.act;if(!a||!a.t0||a.date!==dkey(new Date())||a.sess.kind!=='iron'||TAB!=='today')return'';
   const total=a.done.flat().length,dn=a.done.flat().filter(Boolean).length;
   return`<div class="sbar"><div><div class="sp"><b class="num">${dn}/${total}</b> <small>مجموعة، <span class="num" id="elT3">${mmss((Date.now()-a.t0)/1000)}</span></small></div>
-    <button class="btn ghost" data-act="focus">وضع التركيز</button><button class="btn iron" data-act="finish">أنهِ</button></div></div>`}
+    <button class="btn ghost" data-act="focus">${T('كمّل','Resume')}</button><button class="btn iron" data-act="finish">أنهِ</button></div></div>`}
 setInterval(()=>{if(S&&S.act&&S.act.t0){const v=mmss((Date.now()-S.act.t0)/1000);['elT2','elT3'].forEach(id=>{const el=document.getElementById(id);if(el)el.textContent=v})}},1000);
 
 /* ============ العرض العام ============ */
@@ -1811,18 +1906,28 @@ document.addEventListener('click',e=>{
       S={p:{...F,start:dkey(new Date())},w:{},w0:{},f:{},res:{},h:{},logs:{},swaps:{},act:null,pw:1,best:0,theme:'dark',themeV:2,lang:LANG,pr:{},prc:0,bwlog:[{d:dkey(new Date()),w:bw}]};
       F=null;TAB='today';save();render();scrollTo(0,0);break}
     case'fcancel':F=null;TAB='settings';render();break;
-    case'set':{if(fastTap('set'+i+'_'+t.dataset.j))break;const a=ensureAct();const j=+t.dataset.j;a.done[i][j]=!a.done[i][j];if(!a.t0)a.t0=Date.now();a.t1=Date.now();if(a.done[i].every(Boolean))XO=undefined;keepAwake(true);save();
+    case'set':{if(fastTap('set'+i+'_'+t.dataset.j))break;const a=ensureAct();const j=+t.dataset.j;a.done[i][j]=!a.done[i][j];a.log=a.log||{};a.log[i]=a.log[i]||[];a.rp=a.rp||{};
+      if(a.done[i][j]){a.log[i][j]={w:a.sess.items[i].w,r:draftR(a,i)};delete a.rp[i];JUST=i+'_'+j;hap(15)}else{const o=setOf(a,i,j);a.rp[i]=o.r;a.sess.items[i].w=o.w;a.log[i][j]=null}if(!a.t0)a.t0=Date.now();a.t1=Date.now();if(a.done[i].every(Boolean))XO=undefined;keepAwake(true);save();
       if(a.done[i][j]){const it=a.sess.items[i];const lastSet=a.done[i].every(Boolean);const lastEx=a.done.every(d=>d.every(Boolean));
         if(!lastEx){let nx='';if(lastSet){const k=a.done.findIndex(d=>!d.every(Boolean));nx=k>=0?'التالي: '+EX[a.sess.items[k].id].n:''}else nx='المجموعة '+(j+2)+' من '+it.sets;
           startRest(it.rest,tr(nx))}}
       render();break}
+    case'rplus':case'rminus':{const a=ensureAct();const sc=a.sess.items[i].unit==='ثانية'?5:1;a.rp=a.rp||{};a.rp[i]=Math.max(1,Math.min(300,draftR(a,i)+(act==='rplus'?sc:-sc)));JUST=null;save();render();break}
+    case'fgo':FOC=i;JUST=null;render();document.getElementById('focusOv').scrollTo(0,0);break;
+    case'focusat':openFocus(i);break;
+    case'exinfo':exOpen(t.dataset.k);break;
+    case'lib':LIBQ='';LIBG='';exOpen('lib');break;
+    case'libg':LIBG=t.dataset.v;exDraw();break;
+    case'exclose':EXST.pop();exDraw();break;
+    case'exinc':S.inc=S.inc||{};S.inc[t.dataset.k]=+t.dataset.v;save();exDraw();break;
+    case'sharewk':shareWk();break;
     case'rate':{const a=ensureAct();a.rate[i]=t.dataset.v;save();render();break}
     case'cue':CUE.has(i)?CUE.delete(i):CUE.add(i);render();break;
-    case'wplus':case'wminus':{const a=ensureAct();const it=a.sess.items[i];const inc=incOf(it.id);const d=act==='wplus'?inc:-inc;
+    case'wplus':case'wminus':{JUST=null;const a=ensureAct();const it=a.sess.items[i];const inc=incOf(it.id);const d=act==='wplus'?inc:-inc;
       it.w=rnd(it.id,it.w+d);S.w[it.id]=rnd(it.id,S.w[it.id]+d);save();render();break}
     case'swap':{const a=ensureAct();const it=a.sess.items[i];const L=SLOTS[it.slot][eqKey()];
       const nid=L[(L.indexOf(it.id)+1)%L.length];S.swaps[it.slot+'@'+Math.floor((a.w-1)/4)]=nid;
-      const ni=itemFor(it.slot,nid,a.w,a.sess.dl);a.sess.items[i]=ni;a.done[i]=Array(ni.sets).fill(false);delete a.rate[i];
+      const ni=itemFor(it.slot,nid,a.w,a.sess.dl);a.sess.items[i]=ni;a.done[i]=Array(ni.sets).fill(false);delete a.rate[i];if(a.log)delete a.log[i];if(a.rp)delete a.rp[i];
       CUE.delete(i);save();render();break}
     case'cswap':{const a=ensureAct();const L=machList();const cur=a.sess.mach;const nm=L[(L.indexOf(cur)+1)%L.length];
       a.sess=cardioSession(a.sess.ci||0,a.w,a.sess.ctype==='light'?'light':(a.sess.ctype==='incline'?'zone2':a.sess.ctype),nm);
@@ -1840,7 +1945,7 @@ document.addEventListener('click',e=>{
       if(S.logs[pa.date]){S.pendAct.splice(i,1);save();render();uiDialog(T('فيه تمرين مسجل لنفس اليوم، فما أقدر أضيف هذا فوقه.','There is already a workout logged for that day, so I cannot add this one on top.'));break}
       ACT_OVR=pa;OVAT=Date.now();document.getElementById('feelOv').classList.add('show');break}
     case'pdrop':{const i=+t.dataset.i;uiDialog(T('تتجاهل هذا التمرين نهائيًا؟','Discard this workout for good?'),{confirm:1,yes:T('تجاهله','Discard'),no:T('رجوع','Back'),onYes:()=>{(S.pendAct||[]).splice(i,1);save();render()}});break}
-    case'xopen':{const i=+t.dataset.i;const a0=S.act&&S.act.date===dkey(new Date())?S.act:null;const auto=a0&&a0.t0?firstOpen(a0):-1;const cur=XO===undefined?auto:XO;XO=cur===i?-1:i;render();break}
+    case'xopen':{const i=+t.dataset.i;const a0=S.act&&S.act.date===dkey(new Date())?S.act:null;if(a0&&a0.t0){openFocus(i);break}const auto=a0&&a0.t0?firstOpen(a0):-1;const cur=XO===undefined?auto:XO;XO=cur===i?-1:i;render();break}
     case'alx':ALX=!ALX;render();break;
     case'gotab':TAB=t.dataset.to;OPEN=null;ANIM=true;render();scrollTo(0,0);break;
     case'reloadapp':location.reload();break;
@@ -1863,7 +1968,7 @@ document.addEventListener('click',e=>{
     case'start':openFocus();break;
     case'focus':openFocus();break;
     case'fclose':closeFocus();break;
-    case'fnext':FOC=Math.min(FOC+1,S.act.sess.items.length-1);render();document.getElementById('focusOv').scrollTo(0,0);break;
+    case'fnext':JUST=null;FOC=Math.min(FOC+1,S.act.sess.items.length-1);render();document.getElementById('focusOv').scrollTo(0,0);break;
     case'fprev':FOC=Math.max(0,FOC-1);render();document.getElementById('focusOv').scrollTo(0,0);break;
     case'ffinish':closeFocus();finish();break;
     case'feel':if(ovFast())break;commitFinish(t.dataset.v);break;
