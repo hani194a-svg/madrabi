@@ -634,6 +634,7 @@ body{font-size:16px;line-height:24px;font-weight:400}
 .sdots{display:flex;justify-content:center;gap:2px}.sdots button{border:0;background:none;padding:10px 6px;min-height:0}.sdots i{display:block;width:30px;height:6px;border-radius:3px;background:var(--s3,var(--line))}.sdots .cur i{background:var(--ink)}.sdots .on i{background:var(--acc)}
 .setn{margin:2px 0 6px;font-size:16px;line-height:24px;color:var(--mut)}.setn b{color:var(--ink)}
 .bigv{display:flex;justify-content:center;align-items:flex-start;gap:20px;width:100%;border:0;background:none;color:var(--ink);padding:6px 0}.bigv span{display:flex;flex-direction:column;align-items:center}.bigv b{font-size:61px;line-height:68px;font-weight:700}.bigv small{font-size:16px;line-height:24px;color:var(--mut)}.bigv em{font-style:normal;font-size:31px;line-height:68px;color:var(--mut)}
+.swi{width:92px;height:76px;flex:none;border-radius:16px;object-fit:cover;object-position:50% 45%;background:#050505;display:grid;place-items:center;overflow:hidden}.swi .mth{width:64px;height:64px;background:none}#exBox .swl .xh{min-height:96px;padding:10px 12px}.fbar button{padding:0 4px}
 .fbar{display:flex;gap:8px;margin:14px 0}.fbar button{flex:1;min-height:52px;border:0;border-radius:999px;background:var(--s1);color:var(--ink);font:600 16px/24px inherit;font-family:inherit}
 </style>
 </head>
@@ -975,10 +976,12 @@ function weekPlan(w){
     else out[d]={kind:'cardio',ci:ci++};
   });
   return out}
+/* البدائل: أجهزة المستخدم أول، ثم الباقي. البيت يبقى بالدمبل فقط */
+function altsOf(slot){const s=SLOTS[slot];if(!s)return[];const k=eqKey();return[...new Set(k==='h'?s.h:[...s[k],...s.m,...s.g,...s.h])]}
 function eqKey(){return S.p.eq==='home'?'h':S.p.eq==='machine'?'m':'g'}
 function slotEx(slot,w,occ){
   const L=SLOTS[slot][eqKey()];const b=Math.floor((w-1)/4);
-  const sw=S.swaps[slot+'@'+b];if(sw&&L.includes(sw))return sw;
+  const sw=S.swaps[slot+'@'+b];if(sw&&altsOf(slot).includes(sw))return sw;
   return L[(b+occ)%L.length]}
 function coreItem(id,w){const lv=LV[S.p.level];
   if(EX[id].u==='time')return{slot:'core',id,sets:3,reps:String(Math.min(120,[30,40,50][lv]+5*(w-1))),unit:'ثانية',rest:45,w:0,t:'core'};
@@ -1107,7 +1110,7 @@ function deriveCarry(){if(!S||!S.p)return;S.carry=S.carry||[];let ch=false;const
     const [tpl,occ]=L.sid.split(':');if(!TPL[tpl])continue;L.cc=1;ch=true;
     let plan;try{plan=ironSession(tpl,L.w||weekOf(fromKey(k)),+occ)}catch(e){continue}
     const eqk=eqKey();
-    plan.items.forEach(it=>{const alts=(SLOTS[it.slot]&&SLOTS[it.slot][eqk])||[];const hit=(L.ex||[]).find(([id])=>id===it.id||alts.includes(id));const dn=hit?hit[1]:0;
+    plan.items.forEach(it=>{const alts=altsOf(it.slot);const hit=(L.ex||[]).find(([id])=>id===it.id||alts.includes(id));const dn=hit?hit[1]:0;
       if(dn*2<it.sets){if(!S.carry.some(c=>c.slot===it.slot))S.carry.push({id:it.id,slot:it.slot,sets:it.sets-dn,tries:0,from:k});
         if(!hit){const R=S.res[L.w||0];if(R&&R[it.id]==='fail'){delete R[it.id];if((L.w||0)<S.pw)S.f[it.id]=Math.max(0,(S.f[it.id]||0)-1)}}}})}
   if(ch){S.carry=S.carry.slice(-8);save()}}
@@ -1477,7 +1480,7 @@ function sessionView(sess,tk){
     if(sess.kind!=='iron')h+=`<div class="xlist">`;
     sess.items.forEach((it,i)=>{
       const done=a?a.done[i]:Array(it.sets).fill(false);const all=done.every(Boolean);const any=done.some(Boolean);
-      const e=EX[it.id];const alts=SLOTS[it.slot][eqKey()];const open=i===xo&&!(a&&a.t0);const cue=CUE.has(i);const cnt=done.filter(Boolean).length;
+      const e=EX[it.id];const alts=altsOf(it.slot);const open=i===xo&&!(a&&a.t0);const cue=CUE.has(i);const cnt=done.filter(Boolean).length;
       h+=`<div class="xi ${all?'complete':''} ${open?'open':''} ${started&&i===auto&&!all?'next':''}"><button class="xh" data-act="xopen" data-i="${i}" aria-expanded="${open}">
         ${all?'<span class="mth ok">✓</span>':thumb(it.id)}
         <span class="xt"><b>${e.n}</b><small>${it.carry?`<span class="ctag">${T('تكملة','Carry-over')}</span>`:''}<span class="num">${it.sets}×${it.reps}</span>${it.w>0?' · <span class="num">'+fmt(it.w)+'</span> كجم':''}${it.unit==='ثانية'?' ثانية':''}</small></span>
@@ -1863,7 +1866,7 @@ function renderFocus(){
     ${clip(it.id)}<div class="ftop ${CLIPS[it.id]?'hc':''}">${EXG[it.id]&&!CLIPS[it.id]?thumb(it.id):''}<h2 class="fname">${e.n}</h2></div>`;
   const wu=i===sess.items.findIndex(x=>x.t==='main')&&it.w>0&&!done.some(Boolean)?warmup(it):null;
   const chips=`
-    <div class="fquick">${moveBtn(it.id)}<button class="mvbtn" data-act="exinfo" data-k="${it.id}">${T('السجل','History')}</button>${!done.some(Boolean)&&SLOTS[it.slot]&&SLOTS[it.slot][eqKey()].length>1?`<button class="mvbtn" data-act="swap" data-i="${i}">${T('بدّل','Swap')}</button>`:''}</div>`;
+    <div class="fquick">${moveBtn(it.id)}<button class="mvbtn" data-act="exinfo" data-k="${it.id}">${T('السجل','History')}</button></div>`;
   if(!all){const r=draftR(a,i);
     h+=`<div class="pad"><div class="sdots">${done.map((d,j)=>`<button class="${d?'on':j===j0?'cur':''}" ${d?`data-act="set" data-i="${i}" data-j="${j}" aria-label="${T('عدّل المجموعة','Edit set')} ${j+1}"`:'tabindex="-1" aria-hidden="true"'}><i></i></button>`).join('')}</div>
       <p class="setn">${T('المجموعة','Set')} <b class="num">${j0+1}</b> ${T('من','of')} <b class="num">${done.length}</b></p>
@@ -1876,7 +1879,7 @@ function renderFocus(){
     if(it.w>0&&done.every((_,j)=>setOf(a,i,j).r>=hiR(it))){const r=a.rate[i];h+=`<p class="rate-q">كم تكرار كان باقي عندك بعد آخر مجموعة؟</p><div class="rate">
       <button class="${r==='light'?'on':''}" data-act="rate" data-i="${i}" data-v="light">3 أو أكثر</button><button class="${r==='ok'?'on':''}" data-act="rate" data-i="${i}" data-v="ok">1 إلى 2</button><button class="${r==='hard'?'on':''}" data-act="rate" data-i="${i}" data-v="hard">ولا تكرار</button></div>`}
     h+=last?`<button class="btn iron" data-act="ffinish">أنهِ التمرين</button>`:`<button class="btn iron" data-act="fnext">${T('التالي','Next')}: ${EX[sess.items[i+1].id].n}</button>`;h+=`</div>`}
-  h+=`<div class="fbar"><button data-act="planopen">☰ ${T('الخطة','Plan')}</button><button data-act="fdet" aria-expanded="${!!S.fd}">${S.fd?T('إخفاء التفاصيل','Hide details'):T('تفاصيل','Details')}</button>${!last&&!all?`<button data-act="fnext">${T('التالي','Next')}</button>`:''}</div>`;
+  h+=`<div class="fbar"><button data-act="planopen">☰ ${T('الخطة','Plan')}</button>${!done.some(Boolean)&&altsOf(it.slot).length>1?`<button data-act="swap" data-i="${i}">${T('بدّل','Swap')}</button>`:''}<button data-act="fdet" aria-expanded="${!!S.fd}">${S.fd?T('إخفاء','Hide'):T('تفاصيل','Details')}</button>${!last&&!all?`<button data-act="fnext">${T('التالي','Next')}</button>`:''}</div>`;
   if(!S.fd)return h;
   h+=chips+`<div class="stbl"><div class="sr sh"><span>${T('مجموعة','Set')}</span><span>${T('الماضي','Previous')}</span><span>${it.w>0?T('كجم','kg'):''}</span><span>${sec?T('ثانية','sec'):T('تكرار','reps')}</span><span></span></div>
     ${wu?wu.map(([v,r])=>`<div class="sr wu"><span>${T('إحماء','Warm')}</span><span></span><span class="num">${fmt(v)}</span><span class="num">${r}</span><span></span></div>`).join(''):''}
@@ -1912,9 +1915,12 @@ function libPage(){return`<div class="fhead"><button class="x" data-act="exclose
 function planPage(){const a=S.act;if(!a)return'';const sess=a.sess;const dn=a.done.flat().filter(Boolean).length,tt=a.done.flat().length;
   return`<div class="fhead"><button class="x" data-act="exclose" aria-label="إغلاق">×</button><span class="num ftime">${dn}/${tt}</span><span style="width:44px"></span></div><h2 class="fname">${esc(sess.title)}</h2><div class="hprog" style="margin:10px 0 16px"><div class="trk"><i style="width:${tt?dn/tt*100:0}%"></i></div></div>
   <div class="xlist">${sess.items.map((it,i)=>{const d=a.done[i];const all=d.every(Boolean);return`<div class="xi ${all?'complete':''} ${i===FOC?'next':''}"><button class="xh" data-act="fgo" data-i="${i}">${all?'<span class="mth ok">✓</span>':thumb(it.id)}<span class="xt"><b>${EX[it.id].n}</b><small><span class="num">${it.sets}×${it.reps}</span>${it.w>0?' · <span class="num">'+fmt(it.w)+'</span> كجم':''}</small></span><span class="xs">${d.some(Boolean)?d.filter(Boolean).length+"/"+it.sets:""}</span></button></div>`}).join('')}</div>`}
+function swapPage(i){const a=ensureAct();const it=a.sess.items[i];const used=a.sess.items.map(x=>x.id);const L=altsOf(it.slot).filter(k=>!used.includes(k));
+  return`<div class="fhead"><button class="x" data-act="exclose" aria-label="إغلاق">×</button><span></span><span style="width:44px"></span></div><h2 class="fname">${T('بدّل التمرين','Swap exercise')}</h2><p class="last" style="margin:4px 0 18px">${T('بدائل لنفس العضلة مكان','Same-muscle options instead of')} ${EX[it.id].n}</p>
+  <div class="xlist swl">${L.map(k=>{const q=itemFor(it.slot,k,a.w,a.sess.dl);return`<div class="xi"><button class="xh" data-act="swapto" data-i="${i}" data-k="${k}">${CLIPS[k]?`<img class="swi" src="${CLIPS[k][1]}" alt="">`:`<span class="swi">${thumb(k)}</span>`}<span class="xt"><b>${EX[k].n}</b><small>${q.w>0?`<span class="num">${fmt(q.w)}</span> كجم`:EX[k].m}</small></span></button></div>`}).join('')}</div>`}
 let EXST=[];function exOpen(x){EXST.push(x);exDraw()}
 function exDraw(){const o=document.getElementById('exOv');const x=EXST[EXST.length-1];if(!x){o.classList.remove('show');document.getElementById('exBox').innerHTML='';mountClips();if(FOC===null)document.body.style.overflow='';return}
-  document.getElementById('exBox').innerHTML=tr(x==='lib'?libPage():x==='plan'?planPage():exInfo(x));mountClips();o.classList.add('show');document.body.style.overflow='hidden';o.scrollTo(0,0)}
+  document.getElementById('exBox').innerHTML=tr(x==='lib'?libPage():x==='plan'?planPage():x.startsWith('swap:')?swapPage(+x.slice(5)):exInfo(x));mountClips();o.classList.add('show');document.body.style.overflow='hidden';o.scrollTo(0,0)}
 document.addEventListener('input',e=>{if(e.target.id==='libQ'){LIBQ=e.target.value;document.getElementById('libL').innerHTML=tr(libList())}});
 function openFocus(k){XO=undefined;const a=ensureAct();if(!a.t0)a.t0=Date.now();keepAwake(true);FOC=k!=null?k:firstOpen(a);save();
   document.getElementById('focusOv').classList.add('show');document.body.style.overflow='hidden';render()}
@@ -1980,10 +1986,9 @@ document.addEventListener('click',e=>{
     case'cue':CUE.has(i)?CUE.delete(i):CUE.add(i);render();break;
     case'wplus':case'wminus':{JUST=null;const a=ensureAct();const it=a.sess.items[i];const inc=incOf(it.id);const d=act==='wplus'?inc:-inc;
       it.w=rnd(it.id,it.w+d);S.w[it.id]=rnd(it.id,S.w[it.id]+d);save();render();break}
-    case'swap':{const a=ensureAct();const it=a.sess.items[i];const L=SLOTS[it.slot][eqKey()];
-      const nid=L[(L.indexOf(it.id)+1)%L.length];S.swaps[it.slot+'@'+Math.floor((a.w-1)/4)]=nid;
-      const ni=itemFor(it.slot,nid,a.w,a.sess.dl);a.sess.items[i]=ni;a.done[i]=Array(ni.sets).fill(false);delete a.rate[i];if(a.log)delete a.log[i];if(a.rp)delete a.rp[i];
-      CUE.delete(i);save();render();break}
+    case'swap':exOpen('swap:'+i);break;
+    case'swapto':{const a=ensureAct();const it=a.sess.items[i];const nid=t.dataset.k;EXST=[];exDraw();ADJ=false;JUST=null;if(nid!==it.id&&!a.done[i].some(Boolean)){S.swaps[it.slot+'@'+Math.floor((a.w-1)/4)]=nid;
+      const ni=itemFor(it.slot,nid,a.w,a.sess.dl);a.sess.items[i]=ni;a.done[i]=Array(ni.sets).fill(false);delete a.rate[i];if(a.log)delete a.log[i];if(a.rp)delete a.rp[i];CUE.delete(i);save()}render();break}
     case'cswap':{const a=ensureAct();const L=machList();const cur=a.sess.mach;const nm=L[(L.indexOf(cur)+1)%L.length];
       a.sess=cardioSession(a.sess.ci||0,a.w,a.sess.ctype==='light'?'light':(a.sess.ctype==='incline'?'zone2':a.sess.ctype),nm);
       a.done=a.sess.items.map(it=>Array(it.sets).fill(false));save();render();break}
