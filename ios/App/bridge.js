@@ -34,5 +34,7 @@
   // النسخة الاحتياطية تطلع من قائمة المشاركة
   const def = (n, v) => Object.defineProperty(navigator, n, { value: v, configurable: true });
   def('canShare', d => !!(d && d.files && d.files.length));
-  def('share', async d => { const f = d.files[0]; post({ act: 'share', name: f.name, text: await f.text() }) });
+  def('share', async d => { const f = d.files[0];
+    const b64 = await new Promise(r => { const x = new FileReader(); x.onload = () => r(x.result.split(',')[1]); x.readAsDataURL(f) });
+    post({ act: 'share', name: f.name, data: b64 }) });
 })();

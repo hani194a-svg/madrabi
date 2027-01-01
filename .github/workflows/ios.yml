@@ -12,7 +12,7 @@ jobs:
       - name: Bundle web files
         run: |
           mkdir ios/web
-          cp -R index.html logo.svg manifest.webmanifest icon-192.png icon-512.png apple-touch-icon.png p q t f ios/web/
+          cp -R index.html logo.svg manifest.webmanifest icon-192.png icon-512.png apple-touch-icon.png p q t f v ios/web/
       - name: Build unsigned app
         working-directory: ios
         run: |

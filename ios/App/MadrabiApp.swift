@@ -24,7 +24,7 @@ final class LocalFiles: NSObject, WKURLSchemeHandler {
         guard file.path.hasPrefix(root.path + "/"), let data = try? Data(contentsOf: file) else {
             task.didFailWithError(URLError(.fileDoesNotExist)); return
         }
-        let mime = ["webp": "image/webp", "woff2": "font/woff2", "js": "text/javascript", "webmanifest": "application/manifest+json"][file.pathExtension]
+        let mime = ["webp": "image/webp", "woff2": "font/woff2", "mp4": "video/mp4", "js": "text/javascript", "webmanifest": "application/manifest+json"][file.pathExtension]
             ?? UTType(filenameExtension: file.pathExtension)?.preferredMIMEType ?? "application/octet-stream"
         let head = ["Content-Type": mime.hasPrefix("text/") ? mime + "; charset=utf-8" : mime,
                     "Content-Length": "\(data.count)", "Access-Control-Allow-Origin": "*"]
@@ -76,9 +76,9 @@ final class Bridge: NSObject, WKScriptMessageHandler, WKNavigationDelegate, WKUI
         case "stop": RestTimer.shared.stop()
         case "awake": UIApplication.shared.isIdleTimerDisabled = b["on"] as? Bool ?? false
         case "share":
-            guard let name = b["name"] as? String, let text = b["text"] as? String else { return }
+            guard let name = b["name"] as? String, let b64 = b["data"] as? String, let bytes = Data(base64Encoded: b64) else { return }
             let f = FileManager.default.temporaryDirectory.appendingPathComponent((name as NSString).lastPathComponent)
-            guard (try? text.write(to: f, atomically: true, encoding: .utf8)) != nil else { return }
+            guard (try? bytes.write(to: f)) != nil else { return }
             var top = web?.window?.rootViewController
             while let p = top?.presentedViewController { top = p }
             top?.present(UIActivityViewController(activityItems: [f], applicationActivities: nil), animated: true)
