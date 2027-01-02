@@ -8,9 +8,34 @@
     if (TM && !TM.paused) while (TM.i < TM.ph.length - 1 && Date.now() - TM.end > 1500) { TM.i++; TM.end += TM.ph[TM.i].s * 1000 }
     tick0();
   };
-  let key = '', awake = null;
+  // المقطع يوقف تمامًا إذا طلعت من التطبيق أو قفلت الشاشة، ويرجع إذا رجعت
+  document.addEventListener('visibilitychange', () => { if (typeof CLV === 'undefined') return;
+    Object.values(CLV).forEach(v => {
+      if (document.hidden) { v.pause(); if (v.src) { v._s = v.src; v.removeAttribute('src'); v.load() } }
+      else if (v._s) { v.src = v._s; v._s = null; if (v.isConnected) v.play().catch(() => {}) } }) });
+  // المجموعات الباقية بالترتيب: التمرين الحالي أول، ثم الباقي
+  const plan = () => { const a = typeof S !== 'undefined' && S && S.act;
+    if (!a || !a.t0 || a.sess.kind !== 'iron' || a.date !== dkey(new Date()) || Date.now() - (a.t1 || a.t0) > 27e5) return null;
+    const open = a.done.map((d, i) => d.every(Boolean) ? -1 : i).filter(i => i >= 0); if (!open.length) return null;
+    const part = open.find(i => a.done[i].some(Boolean)); let c = FOC !== null ? FOC : part; if (!open.includes(c)) c = open[0];
+    const steps = [];
+    [c, ...open.filter(i => i !== c)].forEach(i => { const it = a.sess.items[i];
+      a.done[i].forEach((d, j) => { if (!d) steps.push({ i, j, id: it.id, rest: it.rest,
+        text: tr(EX[it.id].n) + ' · ' + ar(`المجموعة ${j + 1} من ${it.sets}`, `Set ${j + 1} of ${it.sets}`) + (it.w > 0 ? ' · ' + fmt(it.w) + ' ' + ar('كجم', 'kg') : '') }) }) });
+    return { wid: a.t0, steps, button: ar('خلصت المجموعة', 'Set done'), rest: ar('راحة', 'Rest'), over: ar('انتهت الراحة. ', 'Rest is over. '),
+      allDone: ar('خلصت التمارين', 'All sets done'), open: ar('افتح مدرّبي وأنهِ التمرين', 'Open Madrabi to finish') } };
+  // مجموعات انضغطت من شاشة القفل
+  window.__sets = list => { const a = S && S.act; let l = null;
+    list.forEach(p => { if (!a || a.t0 !== p.wid || !a.sess.items[p.i] || a.sess.items[p.i].id !== p.id || p.j >= a.done[p.i].length) return;
+      a.done[p.i][p.j] = true; a.t1 = p.at; l = p });
+    post({ act: 'ack', n: list.length }); key = null;
+    if (!l) return;
+    save(); if (FOC !== null && a.done[FOC].every(Boolean)) FOC = firstOpen(a);
+    if (l.end > Date.now() + 500) { startRest((l.end - Date.now()) / 1000, l.next); REST_T.end = l.end } else stopRest();
+    render() };
+  let key = null, awake = null;
   const sync = () => {
-    let m = null, k = '';
+    let m = null, k = ''; const pl = plan(), pj = pl ? JSON.stringify(pl) : null;
     if (typeof TM !== 'undefined' && TM && !TM.paused) {
       let end = TM.end; const alerts = [];
       for (let i = TM.i; i < TM.ph.length; i++) {
@@ -22,9 +47,11 @@
       m = { act: 'start', title: ar('كارديو', 'Cardio'), detail: tr(TM.ph[TM.i].l), end, alerts };
       k += '|' + TM.i;
     } else if (typeof REST_T !== 'undefined' && REST_T && REST_T.end > Date.now()) {
-      const d = document.getElementById('restNext').textContent || '';
-      k = 'r' + REST_T.end;
-      m = { act: 'start', title: ar('راحة', 'Rest'), detail: d, end: REST_T.end, alerts: [{ at: REST_T.end, text: ar('انتهت الراحة. ', 'Rest is over. ') + d }] };
+      const d = pl ? pl.steps[0].text : document.getElementById('restNext').textContent || '';
+      k = 'r' + REST_T.end + pj;
+      m = { act: 'start', title: ar('راحة', 'Rest'), detail: d, end: REST_T.end, alerts: [{ at: REST_T.end, text: ar('انتهت الراحة. ', 'Rest is over. ') + d }], plan: pj };
+    } else if (pl) {
+      k = 'w' + pj; m = { act: 'ready', title: ar('دورك', 'Your set'), detail: pl.steps[0].text, plan: pj };
     }
     if (k !== key) { key = k; post(m || { act: 'stop' }) }
     const on = !!(typeof S !== 'undefined' && S && S.act && S.act.t0);

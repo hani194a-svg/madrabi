@@ -1,4 +1,5 @@
 import ActivityKit
+import AppIntents
 import SwiftUI
 import WidgetKit
 
@@ -22,23 +23,41 @@ private struct Bar: View {
     }
 }
 
+private struct DoneButton: View {
+    let text: String
+    var body: some View {
+        if #available(iOS 17.0, *), !text.isEmpty {
+            Button(intent: SetDoneIntent()) {
+                Label(text, systemImage: "checkmark").font(.headline).foregroundColor(.black)
+                    .frame(maxWidth: .infinity, minHeight: 40).background(Capsule().fill(lime))
+            }.buttonStyle(.plain)
+        }
+    }
+}
+
 struct RestLiveActivity: Widget {
     var body: some WidgetConfiguration {
         ActivityConfiguration(for: RestAttributes.self) { ctx in
+            let counting = ctx.state.resting && !ctx.isStale
             VStack(alignment: .leading, spacing: 10) {
                 HStack {
                     VStack(alignment: .leading, spacing: 2) {
-                        Text(ctx.isStale ? "انتهى الوقت" : ctx.state.title).font(.headline).foregroundColor(lime)
-                        Text(ctx.state.detail).font(.subheadline).foregroundColor(.white.opacity(0.75)).lineLimit(2)
+                        Text(ctx.state.resting && ctx.isStale ? "انتهت الراحة" : ctx.state.title).font(.headline).foregroundColor(lime)
+                        Text(ctx.state.detail).font(.subheadline).foregroundColor(.white.opacity(0.8)).lineLimit(2)
                     }
                     Spacer()
-                    Countdown(s: ctx.state)
-                        .font(.system(size: 44, weight: .bold, design: .rounded))
-                        .foregroundColor(.white)
-                        .multilineTextAlignment(.trailing)
-                        .frame(maxWidth: 150, alignment: .trailing)
+                    if counting {
+                        Countdown(s: ctx.state)
+                            .font(.system(size: 40, weight: .bold, design: .rounded))
+                            .foregroundColor(.white)
+                            .multilineTextAlignment(.trailing)
+                            .frame(maxWidth: 130, alignment: .trailing)
+                    } else {
+                        Image(systemName: "dumbbell.fill").font(.title).foregroundColor(lime)
+                    }
                 }
-                Bar(s: ctx.state)
+                if counting && ctx.state.button.isEmpty { Bar(s: ctx.state) }
+                DoneButton(text: ctx.state.button)
             }
             .padding(16)
             .environment(\.layoutDirection, .rightToLeft)
@@ -50,20 +69,27 @@ struct RestLiveActivity: Widget {
                     Label(ctx.state.title, systemImage: "dumbbell.fill").font(.headline).foregroundColor(lime)
                 }
                 DynamicIslandExpandedRegion(.trailing) {
-                    Countdown(s: ctx.state).font(.title.bold()).multilineTextAlignment(.trailing).frame(maxWidth: 110)
+                    if ctx.state.resting && !ctx.isStale {
+                        Countdown(s: ctx.state).font(.title.bold()).multilineTextAlignment(.trailing).frame(maxWidth: 110)
+                    }
                 }
                 DynamicIslandExpandedRegion(.bottom) {
-                    VStack(spacing: 6) {
+                    VStack(spacing: 8) {
                         Text(ctx.state.detail).font(.subheadline).lineLimit(1)
-                        Bar(s: ctx.state)
+                        if ctx.state.button.isEmpty && ctx.state.resting { Bar(s: ctx.state) }
+                        DoneButton(text: ctx.state.button)
                     }
                 }
             } compactLeading: {
                 Image(systemName: "dumbbell.fill").foregroundColor(lime)
             } compactTrailing: {
-                Countdown(s: ctx.state).foregroundColor(lime).multilineTextAlignment(.trailing).frame(maxWidth: 48)
+                if ctx.state.resting && !ctx.isStale {
+                    Countdown(s: ctx.state).foregroundColor(lime).multilineTextAlignment(.trailing).frame(maxWidth: 48)
+                } else {
+                    Image(systemName: "checkmark.circle").foregroundColor(lime)
+                }
             } minimal: {
-                Image(systemName: "timer").foregroundColor(lime)
+                Image(systemName: ctx.state.resting ? "timer" : "dumbbell.fill").foregroundColor(lime)
             }
         }
     }

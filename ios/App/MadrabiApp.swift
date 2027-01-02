@@ -8,7 +8,8 @@ struct MadrabiApp: App {
     init() {
         // أصوات البرنامج ما توقف الأغاني
         try? AVAudioSession.sharedInstance().setCategory(.ambient, options: [.mixWithOthers])
-        Task { @MainActor in RestTimer.shared.stop() }   // ينظف أي عدّاد قديم من تشغيل سابق
+        // النظام يشغّل التطبيق بالخلفية لما ينضغط زر شاشة القفل، فلا نوقف العدّاد هنا
+        WorkoutHook.setDone = { await RestTimer.shared.setDone() }
     }
     var body: some Scene {
         WindowGroup { WebScreen().ignoresSafeArea().background(Color(red: 0.04, green: 0.04, blue: 0.043)) }
@@ -42,6 +43,8 @@ struct WebScreen: UIViewRepresentable {
         let c = WKWebViewConfiguration()
         c.setURLSchemeHandler(LocalFiles(), forURLScheme: "madrabi")
         c.mediaTypesRequiringUserActionForPlayback = []
+        c.allowsInlineMediaPlayback = true
+        c.allowsPictureInPictureMediaPlayback = false
         c.userContentController.add(context.coordinator, name: "madrabi")
         if let u = Bundle.main.url(forResource: "bridge", withExtension: "js"), let js = try? String(contentsOf: u, encoding: .utf8) {
             c.userContentController.addUserScript(WKUserScript(source: js, injectionTime: .atDocumentEnd, forMainFrameOnly: true))
@@ -64,7 +67,16 @@ final class Bridge: NSObject, WKScriptMessageHandler, WKNavigationDelegate, WKUI
 
     func userContentController(_ c: WKUserContentController, didReceive m: WKScriptMessage) {
         guard let b = m.body as? [String: Any], let act = b["act"] as? String else { return }
+        // فيه مجموعات انضغطت من شاشة القفل: البرنامج يستلمها أول، وبعدها يرسل حالته الجديدة
+        let waiting = RestTimer.shared.pending
+        if !waiting.isEmpty, ["start", "ready", "stop"].contains(act) {
+            if let d = try? JSONEncoder().encode(waiting), let j = String(data: d, encoding: .utf8) { web?.evaluateJavaScript("window.__sets&&window.__sets(\(j))") }
+            return
+        }
+        let plan = (b["plan"] as? String).flatMap { try? JSONDecoder().decode(WorkoutPlan.self, from: Data($0.utf8)) }
         switch act {
+        case "ack": RestTimer.shared.ack(b["n"] as? Int ?? 0)
+        case "ready": RestTimer.shared.ready(title: b["title"] as? String ?? "دورك", detail: b["detail"] as? String ?? "", plan: plan)
         case "start":
             guard let end = b["end"] as? Double else { return }
             let alerts = (b["alerts"] as? [[String: Any]] ?? []).compactMap { a -> (Date, String)? in
@@ -72,7 +84,7 @@ final class Bridge: NSObject, WKScriptMessageHandler, WKNavigationDelegate, WKUI
                 return (Date(timeIntervalSince1970: at / 1000), t)
             }
             RestTimer.shared.start(title: b["title"] as? String ?? "راحة", detail: b["detail"] as? String ?? "",
-                                   end: Date(timeIntervalSince1970: end / 1000), alerts: alerts)
+                                   end: Date(timeIntervalSince1970: end / 1000), alerts: alerts, plan: plan)
         case "stop": RestTimer.shared.stop()
         case "awake": UIApplication.shared.isIdleTimerDisabled = b["on"] as? Bool ?? false
         case "share":
