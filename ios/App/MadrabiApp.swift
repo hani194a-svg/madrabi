@@ -1,13 +1,15 @@
 import AVFoundation
 import SwiftUI
 import UniformTypeIdentifiers
+import UserNotifications
 import WebKit
 
 @main
 struct MadrabiApp: App {
     init() {
         // أصوات البرنامج ما توقف الأغاني
-        try? AVAudioSession.sharedInstance().setCategory(.ambient, options: [.mixWithOthers])
+        try? AVAudioSession.sharedInstance().setCategory(.playback, options: [.mixWithOthers])
+        UNUserNotificationCenter.current().removeAllPendingNotificationRequests()   // بقايا النسخ القديمة
         // النظام يشغّل التطبيق بالخلفية لما ينضغط زر شاشة القفل، فلا نوقف العدّاد هنا
         WorkoutHook.setDone = { await RestTimer.shared.setDone() }
     }
@@ -74,17 +76,19 @@ final class Bridge: NSObject, WKScriptMessageHandler, WKNavigationDelegate, WKUI
             return
         }
         let plan = (b["plan"] as? String).flatMap { try? JSONDecoder().decode(WorkoutPlan.self, from: Data($0.utf8)) }
+        if let on = b["sound"] as? Bool { RestTimer.shared.sound = on }
         switch act {
         case "ack": RestTimer.shared.ack(upTo: b["upto"] as? Double ?? 0)
         case "ready": RestTimer.shared.ready(title: b["title"] as? String ?? "دورك", detail: b["detail"] as? String ?? "", plan: plan)
         case "start":
             guard let end = b["end"] as? Double else { return }
-            let alerts = (b["alerts"] as? [[String: Any]] ?? []).compactMap { a -> (Date, String)? in
-                guard let at = a["at"] as? Double, let t = a["text"] as? String else { return nil }
-                return (Date(timeIntervalSince1970: at / 1000), t)
+            let marks = (b["alerts"] as? [[String: Any]] ?? []).compactMap { a -> Mark? in
+                guard let at = a["at"] as? Double else { return nil }
+                return Mark(at: Date(timeIntervalSince1970: at / 1000), title: a["title"] as? String ?? "", detail: a["detail"] as? String ?? "",
+                            end: (a["end"] as? Double).map { Date(timeIntervalSince1970: $0 / 1000) })
             }
             RestTimer.shared.start(title: b["title"] as? String ?? "راحة", detail: b["detail"] as? String ?? "",
-                                   end: Date(timeIntervalSince1970: end / 1000), alerts: alerts, plan: plan)
+                                   end: Date(timeIntervalSince1970: end / 1000), marks: marks, plan: plan)
         case "stop": RestTimer.shared.stop()
         case "awake": UIApplication.shared.isIdleTimerDisabled = b["on"] as? Bool ?? false
         case "share":
