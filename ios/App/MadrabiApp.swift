@@ -75,7 +75,7 @@ final class Bridge: NSObject, WKScriptMessageHandler, WKNavigationDelegate, WKUI
         }
         let plan = (b["plan"] as? String).flatMap { try? JSONDecoder().decode(WorkoutPlan.self, from: Data($0.utf8)) }
         switch act {
-        case "ack": RestTimer.shared.ack(b["n"] as? Int ?? 0)
+        case "ack": RestTimer.shared.ack(upTo: b["upto"] as? Double ?? 0)
         case "ready": RestTimer.shared.ready(title: b["title"] as? String ?? "دورك", detail: b["detail"] as? String ?? "", plan: plan)
         case "start":
             guard let end = b["end"] as? Double else { return }

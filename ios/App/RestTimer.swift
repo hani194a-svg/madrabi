@@ -24,7 +24,7 @@ final class RestTimer {
     private var plan: WorkoutPlan? { get { read("plan", WorkoutPlan.self) } set { write("plan", newValue) } }
     /// مجموعات انضغطت من شاشة القفل والبرنامج ما استلمها للحين
     private(set) var pending: [SetDone] { get { read("pending", [SetDone].self) ?? [] } set { write("pending", newValue) } }
-    func ack(_ n: Int) { pending = Array(pending.dropFirst(n)) }
+    func ack(upTo t: Double) { pending = pending.filter { $0.at > t + 0.5 } }
 
     /// ينفّذ الأوامر بالترتيب، عشان ما يسبق الإيقاف التشغيل
     @discardableResult

@@ -25,11 +25,14 @@
     return { wid: a.t0, steps, button: ar('خلصت المجموعة', 'Set done'), rest: ar('راحة', 'Rest'), over: ar('انتهت الراحة. ', 'Rest is over. '),
       allDone: ar('خلصت التمارين', 'All sets done'), open: ar('افتح مدرّبي وأنهِ التمرين', 'Open Madrabi to finish') } };
   // مجموعات انضغطت من شاشة القفل
-  window.__sets = list => { const a = S && S.act; let l = null;
+  // (القائمة ممكن توصل أكثر من مرة، فكل ضغطة تنحسب مرة وحدة حسب وقتها)
+  let seen = 0;
+  window.__sets = list => { const a = S && S.act; let l = null; const top = Math.max(...list.map(p => p.at));
+    const from = Math.max(seen, (a && a.lk) || 0); list = list.filter(p => p.at > from); seen = Math.max(seen, top); if (a) a.lk = Math.max(a.lk || 0, top);
     list.forEach(p => { if (!a || a.t0 !== p.wid || !a.sess.items[p.i] || a.sess.items[p.i].id !== p.id || p.j >= a.done[p.i].length) return;
       a.done[p.i][p.j] = true; a.t1 = p.at; l = p });
-    post({ act: 'ack', n: list.length }); key = null;
-    if (!l) return;
+    post({ act: 'ack', upto: top });
+    if (!l) return; key = null;
     save(); if (FOC !== null && a.done[FOC].every(Boolean)) FOC = firstOpen(a);
     if (l.end > Date.now() + 500) { startRest((l.end - Date.now()) / 1000, l.next); REST_T.end = l.end } else stopRest();
     render() };
